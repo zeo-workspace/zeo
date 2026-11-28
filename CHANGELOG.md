@@ -17,6 +17,34 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.34.0] — 2026-11-28
+
+kyomei's Claude accounts get a settings page of their own (patch 0219), and the Language page
+works again (patch 0194). Built on Zed snapshot `0f009536` (was `46375fbf`), which changes
+nothing Zeo shows. A new USE flag, `kyomei`, on by default, installs `app-crypt/kyomei`.
+
+### Added
+
+- **Settings → AI → Claude Accounts (kyomei)** lists the accounts kyomei keeps, with each one's
+  status, when its token expires and how many project folders use it. From there you connect a
+  new account, renew one now, remove one (it asks first: only a new login brings it back), and
+  choose the default account every jailed project logs in with. The page appears only when
+  kyomei is installed (patch 0219).
+
+### Changed
+
+- **The Agent Sandbox page only chooses the account for the project.** Its "Connect a new
+  account…" button is now "Manage Accounts…", which opens the new page (patch 0219).
+- **Packaging:** the kyomei integration has its own USE flag, `kyomei`, on by default in
+  `app-editors/zeo` and `app-editors/zeo-bin`. It pulls in `app-crypt/kyomei` and needs
+  `ai-jail`, since accounts reach jailed projects only. With it off, Zeo builds without patches
+  0218 and 0219.
+
+### Fixed
+
+- **Clicking Language or Interface in Settings opens the Language page.** It used to bounce back
+  to General on a real desktop (patch 0194).
+
 ## [0.33.0] — 2026-11-28
 
 A jailed project can log in with a Claude account kept by kyomei (patch 0218), same Zed snapshot
