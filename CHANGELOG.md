@@ -17,6 +17,20 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.36.0] — 2026-11-29
+
+Same Zed snapshot `0f009536` as 0.35.0: a story you run now runs on the model it was planned for.
+
+### Added
+
+- **A story runs on the model it chose.** Epico records, when a story is planned, which model
+  should run it (`run-model:` in the story's `tasks.md`). When a new thread's first message runs
+  that story -- the Run button on a recommended `/epico:epico stories run NNN`, or the command
+  typed -- Zeo switches that thread to the model before sending, and a notice says so. It never
+  switches mid-thread, where the change would throw away the prompt cache; a model you picked in
+  the thread before sending wins; and the switch is for that thread only, never saved as the
+  default. A value Epico never writes keeps the default and the notice says why (patch 0220).
+
 ## [0.35.0] — 2026-11-29
 
 A small round on Zed snapshot `0f009536`, the same as 0.34.0: the Claude Accounts page reads on
