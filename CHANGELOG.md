@@ -17,6 +17,29 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.35.0] — 2026-11-29
+
+A small round on Zed snapshot `0f009536`, the same as 0.34.0: the Claude Accounts page reads on
+your clock and is marked as Zeo's, and nine more strings are translated.
+
+### Fixed
+
+- **Claude Accounts shows when a token expires in your own time zone.** kyomei records the time
+  in UTC, and the page showed it as written, so in Brasília a token due at 17:00 read 20:00
+  (patch 0219).
+- **The Claude Accounts page carries the "Zeo" badge,** like the other pages Zeo adds to the
+  settings window (patch 0219).
+
+### Changed
+
+- **Translations:** the Claude Accounts page's title and description, Share with Agent and Stop
+  Sharing with Agent in the terminal, the input-latency report's labels and three git config
+  messages now read in all eight languages. Thirty-five entries that were never on screen (test
+  text and lint notes Zed's source carries) left the catalogs (patches 0195–0202).
+- **Packaging:** the message `app-editors/zeo` prints after install no longer mentions Firefox or
+  `www-plugins/zeo-browser`. The browser sidebar is Chrome and Chromium only since zeo-browser
+  0.3.0, and that package is masked for removal.
+
 ## [0.34.0] — 2026-11-28
 
 kyomei's Claude accounts get a settings page of their own (patch 0219), and the Language page
