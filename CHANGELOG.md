@@ -17,6 +17,29 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.39.0] — 2026-11-30
+
+Same Zed snapshot `0f009536`: the jail keeps a log, and says what it blocked.
+
+### Added
+
+- **A jail log per project.** Zeo keeps a journal of each project's jails in
+  `~/.local/state/zeo/jail-log/`, outside every jail -- starts, stops, pauses and their cause,
+  limit steps, restarts, and every sandbox setting written, by its key and never its value --
+  and asks ai-jail for its egress log and run summary at each start. Files are kept 30 days. The
+  Agent Sandbox page has a Jail Log section: the switch, how long to keep the files, and Open Log
+  File (`agent_sandbox.log`) (patch 0224).
+- **"Blocked example.com:443", with Allow.** When the jail refuses a connection, a card beside the
+  thread's lock names the host, with Allow for This Project -- which adds it to the project's
+  allowed hosts, with its port when that is not 443 or 80, and offers the restart -- and Ignore.
+  Refusals are grouped by host and minute, so a client retrying in a loop raises one notice. While
+  the thread is out of view, the same notice reaches zeo-systray (0.6.0 or later) and the
+  desktop. Each channel has its switch under `agent_sandbox.notify` (patch 0225).
+- **"Probably blocked by the jail".** A jailed agent's tool call that failed with "Permission
+  denied" or "Read-only file system" gets this line under its card, with what the jail lets the
+  agent write and read. Only probable: nothing tells a jail's refusal from any other
+  (`agent_sandbox.notify.file_heuristic`) (patch 0226).
+
 ## [0.38.0] — 2026-11-30
 
 Same Zed snapshot `0f009536`: a kyomei account for every project, jailed or not, and a task tag that
