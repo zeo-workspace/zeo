@@ -17,6 +17,31 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.37.0] — 2026-11-30
+
+Same Zed snapshot `0f009536`: the jail's limits protect you by default, and can grow instead of
+stopping the agent.
+
+### Added
+
+- **The jail can grow past its limits.** Turn on "Grow Past the Limits" on the Agent Sandbox page
+  and a jail that passes its disk quota gets 10 GB more instead of being paused, and one that
+  runs short of memory gets 4 GB more, up to 50 GB and 32 GB; past those it pauses. A notice
+  beside the lock says each time (patch 0221).
+- **Read-only folders.** The Agent Sandbox page has a Read-only Folders list, chosen with the
+  folder picker: the agent can read them but not write them (`agent_sandbox.ro_maps`, patch 0221).
+- **Change the state folder with the picker.** Beside the State Folder, Change Folder picks where
+  every project's jail state lives (`agent_sandbox.state_root`) (patch 0221).
+
+### Changed
+
+- **A disk quota is on by default: 10 GB.** It counts everything the jail can write -- the
+  project and every writable folder -- where it used to count only the first of them, and past it
+  the agent is paused, not stopped. `"0"` turns it off (patch 0221).
+- **At its memory limit the jail is paused, not killed** -- the same as at the disk quota: nothing
+  is lost, and Resume lets it go on with 4 GB more. Only 32 GB (or the limit, when set higher) is
+  a hard stop (patch 0221).
+
 ## [0.36.0] — 2026-11-29
 
 Same Zed snapshot `0f009536` as 0.35.0: a story you run now runs on the model it was planned for.
