@@ -17,6 +17,32 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.38.0] — 2026-11-30
+
+Same Zed snapshot `0f009536`: a kyomei account for every project, jailed or not, and a task tag that
+follows the task.
+
+### Added
+
+- **Claude accounts without the sandbox.** A kyomei account now reaches every project, not only
+  the jailed ones: the default account set on the Claude Accounts page applies to all of them, and
+  a project can choose its own or keep its own login. An unjailed project's agent then runs from
+  a Claude folder of its own, which Zeo seeds with your `CLAUDE.md`, `settings.json` and `rules/`
+  and refreshes at every start -- except a file you edited inside it. Settings live under
+  `claude_accounts`; `USE=kyomei` no longer needs `USE=ai-jail` (patches 0223, 0219, 0218).
+- **A task's tag follows the task.** A background task's tag -- now CI, Deploy, Watch, Test, Lint,
+  Format, Build or Install -- sits right after its kind in the tasks card, shows in the Agent Tasks
+  panel too, and the history keeps the last one. With Claude Agent (Plus) 0.41.0 the tag also
+  changes while the task runs: `npm ci && npm test` reads Install, then Test (patch 0222).
+
+### Changed
+
+- **The agent menu names the kyomei account** a project logs in with, where two accounts of one
+  plan used to read the same "max · .claude" (patch 0223).
+- **Account choices are stored under `claude_accounts`.** The Claude Accounts page and the Agent
+  Sandbox page write there; the older `agent_sandbox.account` and `agent_sandbox.kyomei_path` are
+  still read until `claude_accounts` says something for the project (patches 0219, 0218).
+
 ## [0.37.0] — 2026-11-30
 
 Same Zed snapshot `0f009536`: the jail's limits protect you by default, and can grow instead of
