@@ -17,6 +17,67 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.40.0] — 2026-12-01
+
+New Zed snapshot `9a112823` (was `0f009536`): the sandbox is kekkai, hides more of the host by
+default, and takes secrets and custom agents from its own page.
+
+### Added
+
+- **A secret is added from the Agent Sandbox page.** The Secrets block has "Add a Secret", which
+  opens the Secrets page's own form in place; a saved secret's switch shows at once, off. An
+  example -- `secret://github/token → GH_TOKEN → api.github.com, github.com` -- shows what the
+  fields ask for, and "Open Secrets Page" leads to the full list, where secrets are deleted
+  (patch 0230).
+- **Custom agents in a jail.** A project's jail can get your custom agents (`~/.claude/agents`,
+  the ones Claude Agent (Plus)'s Agent option lists), read-only: Custom Agents, under Skills.
+  Off by default (`capabilities.agents`) (patch 0229).
+- **A GPU per project.** Give the GPU lets a project's jail use the GPU's render devices, for GPU
+  work inside the jail. Off unless a project turns it on (`agent_sandbox.projects.<key>.gpu`)
+  (patch 0228).
+- **A fixed kernel release.** `agent_sandbox.kernel_release` sets the release a jail that hides
+  the kernel reports, with kekkai 3.7.1 or later. Unset by default (patch 0235).
+
+### Changed
+
+- **The sandbox is kekkai.** The ai-jail fork is now kekkai: Zeo runs `kekkai`, and still finds
+  `ai-jail` for one release. Everything Zeo shows says kekkai, in all nine languages: the
+  settings page is "Agent Sandbox (kekkai)" (a search for "ai-jail" still finds it), its texts and
+  errors, and the settings' descriptions. The setting `agent_sandbox.ai_jail_path` is now
+  `agent_sandbox.kekkai_path`; the old key is still read, and the new one wins when both are set.
+  The package's USE flag is `kekkai` (patch 0235).
+- **Hide the Kernel and Hide the System Config are on by default.** A jail that hides the host
+  also answers `uname`/`sysinfo` itself and shows only the parts of `/etc` its tools need. An
+  older sandbox without them skips the default; a project that turned one on itself is still
+  refused there. A running jail shows the restart notice (patch 0228).
+- **Agent notifications are native desktop notifications.** Upstream Zed replaced its own pop-up
+  windows with the system's notifications. `agent.notify_when_agent_waiting` is now `always` or
+  `never`; the old `primary_screen` and `all_screens` still read as `always`. The jail's
+  blocked-connection notice uses the same notification, still only while the thread is out of view
+  (patch 0225).
+- **The database-failure notice names Zeo.** When a newer version has changed the database, the
+  workspace now says "A newer version of Zeo changed the database" and "Update Zeo to restore
+  your workspace" (patch 0025).
+
+### Fixed
+
+- **A click on the Agent Sandbox or Agent Memory page no longer scrolls it to the top.** A click
+  on blank space moved focus to the page's first switch, and the page scrolled to show it
+  (patch 0227).
+- **A project's read-only folders reach its jail with Skills off.** Since 0.37.0 a project that
+  turned Skills off also lost every folder added under Read-Only Folders: listed on the page,
+  but missing inside the jail, with no notice. They are mapped whatever Skills says; turning
+  Skills off still leaves out only the skills (patch 0236).
+
+### Upgrading
+
+- **USE `ai-jail` is now USE `kekkai`**, for `app-editors/zeo` and `app-editors/zeo-bin`. If your
+  `package.use` sets `ai-jail` (or `-ai-jail`) for either, write `kekkai` (or `-kekkai`). It is on
+  by default, as before. It pulls in `sys-apps/kekkai`, which replaces `sys-apps/ai-jail`; an
+  `ai-jail` already installed still satisfies it, and Zeo runs it when kekkai is not there.
+- **`agent_sandbox.ai_jail_path` is now `agent_sandbox.kekkai_path`.** Nothing breaks: the old key
+  is still read. Rename it when convenient; with both set, `kekkai_path` wins.
+
 ## [0.39.0] — 2026-11-30
 
 Same Zed snapshot `0f009536`: the jail keeps a log, and says what it blocked.
