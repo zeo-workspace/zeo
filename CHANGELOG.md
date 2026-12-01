@@ -17,6 +17,55 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.41.0] — 2026-12-01
+
+Same Zed snapshot `9a112823`. Each project gets one Claude folder, used with and without the
+sandbox, so a conversation is found again whichever way the agent starts.
+
+### Added
+
+- **One Claude folder per project.** A project that runs in the sandbox or uses a kyomei account
+  keeps its Claude history, memory, login and instructions in one folder of its own,
+  `~/.local/share/zeo/projects/<name>-<hash>/claude`, used whether the sandbox is on or off. Turning
+  the sandbox on or off, or adding or removing the account, no longer loses the thread: it resumes
+  where it was (patches 0237, 0239, 0240).
+- **Zeo asks where the history lives, once per project.** The first time such a project starts a
+  Claude agent, a question offers: copy the project's sessions, memory, CLAUDE.md, rules, settings
+  and MCP servers from `~/.claude` into the folder (`~/.claude` is left as it is); start fresh; or,
+  for a project with neither the sandbox nor an account, keep using `~/.claude`. Closing the
+  question starts nothing and asks again next time. The folders Zeo made for the project before
+  -- the sandbox's and the account's -- are taken in whatever the answer (patches 0237, 0238).
+- **Diverged copies wait for you.** Nothing is ever overwritten: of two copies of one session the
+  one that continues the other is kept. Copies that were continued in two places are listed with
+  their sizes, and you keep the one in place, use the other, or keep both -- the other becomes a
+  conversation of its own. What you discard goes to `~/.local/share/zeo/backups/claude-home/`
+  (patches 0237, 0238).
+- **Claude Folder...** (`agent: open claude folder` in the command palette) shows where the active
+  project's history lives and how it got there, and offers Copy from ~/.claude again, Revert to
+  ~/.claude (copies the folder's history back and uses `~/.claude` again -- not while the project
+  is in the sandbox or on an account), Open Folder, and the diverged copies (patch 0238).
+
+### Changed
+
+- **The sandbox runs with the project's Claude folder.** It is passed to kekkai as its Claude
+  directory with or without the per-project state folder, which keeps only the jail's home and
+  `/tmp`. A login made from the sandbox is the project's login outside it too (patch 0239).
+- **A kyomei account is delivered into the project's Claude folder**, not into a folder of the
+  account's (patch 0240).
+
+### Removed
+
+- **`agent_sandbox.claude_config_dir` no longer decides anything.** The sandbox uses the project's
+  Claude folder; the setting is still read to take its old contents in (patch 0239).
+
+### Upgrading
+
+- On the first start, `~/.claude-jailed` -- the shared folder every jail used before the
+  per-project state folder -- is moved to `~/.local/share/zeo/backups/claude-jailed-<time>`; each
+  project takes its sessions from there when it is asked.
+- Projects with the sandbox or a kyomei account show the question at their next agent start.
+  Answer "Migrate from ~/.claude" to keep the conversations you had before.
+
 ## [0.40.0] — 2026-12-01
 
 New Zed snapshot `9a112823` (was `0f009536`): the sandbox is kekkai, hides more of the host by
