@@ -17,6 +17,39 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.42.1] — 2026-12-02
+
+Same Zed snapshot (`e09d1f01`). A kyomei account that cannot be delivered no longer stops every
+Claude agent: only Zeo's adapters are refused, the reason is the real one, and the thread offers a
+way out.
+
+### Fixed
+
+- **A removed or failing kyomei account stopped every Claude agent of every project.** Removing an
+  account that was still the default left `claude_accounts.default` pointing at it, and every start
+  -- Claude Agent (Plus), the TUI and the registry's Claude Agent alike -- was refused with a bare
+  "(failed)". Only Plus and the TUI are handed an account now; the registry's Claude Agent keeps its
+  own login and is never refused for one (patches 0246, 0247).
+- **The refusal says why.** An account kyomei no longer holds is reported as `unknown-account`
+  instead of `failed`, and every refusal is logged (`event=account_refused`), jailed or not
+  (patches 0246, 0247).
+
+### Added
+
+- **A way out of a refused start.** The thread's error offers "Log In to Another Account…" (runs
+  `kyomei add` in a terminal), "Claude Accounts…", and -- only without the jail, where kyomei is
+  optional -- "Use ~/.claude Login", which moves the project to `~/.claude` and starts the agent
+  again with Claude Code's own login (patches 0246, 0247).
+- **Removing an account cleans up after it.** The Claude Accounts page lists every setting that
+  still names the account (the default, projects' own entries, the jail's older fields) and clears
+  them once kyomei has removed it (patches 0246, 0247).
+
+### Changed
+
+- **An account no longer blocks `~/.claude` without the jail.** kyomei is a tool, not a mode: the
+  jail requires it, an unjailed project may still choose `~/.claude` in the Claude folder question,
+  and its account then stands aside (patch 0246).
+
 ## [0.42.0] — 2026-12-02
 
 Zed snapshot `e09d1f01` (was `9a112823`). The Claude folder question is asked of every project, offers
