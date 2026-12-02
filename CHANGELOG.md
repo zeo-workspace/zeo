@@ -17,6 +17,50 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.42.0] — 2026-12-02
+
+Zed snapshot `e09d1f01` (was `9a112823`). The Claude folder question is asked of every project, offers
+to migrate only what exists, and lets you jail the project before its first start; the project's
+folder shares one set of instructions, skills, agents and plugins with `~/.claude` instead of copies.
+
+### Added
+
+- **Every project is asked once, before its first agent starts.** 0.41.0 asked only a project in the
+  sandbox or on a kyomei account, and the agent could start before any answer -- a project meant to
+  run jailed ran its first thread outside the jail. The start now waits for the answer (patch 0242).
+- **"Run in a jail" in the question.** The switch starts where the project stands and is saved
+  before the first start, so a project switched on is jailed from its very first thread; a save
+  that does not land refuses the start instead of running unjailed (patches 0243, 0244).
+- **Older folders in Claude Folder...** The view lists the folders Zeo used before (including the
+  old shared `~/.claude-jailed` backups) with how many of their files exist nowhere else, and offers
+  Move to backups, or Delete after a second confirmation, only when nothing would be lost
+  (patches 0242, 0243).
+
+### Changed
+
+- **A simpler question.** Title "Claude folder for this project", the folder as one grey line, and
+  buttons that are just the verb: Continue, Start, Migrate. Migrate appears only when `~/.claude`
+  holds this project's sessions or memory, and is then the main button; otherwise Start is.
+  Each button explains itself in a tooltip (patch 0243).
+- **Migration finds the project by where its sessions ran.** Zeo reads the working directory Claude
+  Code records in each transcript, so sessions started in a subfolder or a worktree come along,
+  as do long and non-ASCII paths; `/rewind` checkpoints and the project's prompt history are
+  copied too. Copies run on threads of their own and backups are private (0700) (patch 0242).
+- **One shared source.** A project's Claude folder links `CLAUDE.md`, `rules`, `skills`, `agents`,
+  `commands` and `settings.json` to `~/.claude`, and every start points Claude Code at the host's
+  plugins folder, so instructions are no longer loaded twice and an edit in `~/.claude` reaches
+  every project. Old copies are replaced only when unedited, and moved to backups (patch 0242).
+- **A kyomei account's folder is no longer seeded with copies** (patch 0245).
+
+### Fixed
+
+- **Custom agents and plugins load again outside the sandbox.** Since 0.41.0 a project's folder
+  pointed at a plugins cache that was never created, so no plugin -- and none of their agents --
+  loaded, and user agents reached only jailed projects (patch 0242).
+- **The sandbox reads the shared config read-only** and never the host's login, so a jailed agent
+  cannot plant a hook or an MCP command that would run once the jail is off (patch 0244).
+- **Tests no longer open the real channel databases** under `~/.local/share/zeo/db` (patch 0241).
+
 ## [0.41.0] — 2026-12-01
 
 Same Zed snapshot `9a112823`. Each project gets one Claude folder, used with and without the
