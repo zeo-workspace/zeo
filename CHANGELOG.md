@@ -17,6 +17,28 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.43.0] — 2026-12-02
+
+Zed snapshot `a95b361b` (was `e09d1f01`; Zed 1.33.0). A jailed project's agent loads only the MCP
+servers the jail chose again, and a reopened thread's context ring no longer depends on the
+account's quota report.
+
+### Fixed
+
+- **A jailed agent started MCP servers its project never chose.** Since 0.42.0 every project's
+  Claude folder shares the host's `settings.json`, with its enabled plugins, and a copy of the
+  host's MCP servers. Inside a jail the Claude CLI started all of them by itself (figma,
+  cloudflare, resend, chrome-devtools, and the ones run through `npx`/`uvx`), although the jail's
+  Capabilities page listed none. The egress allowlist refused every connection, but the processes
+  ran. A jailed session now asks the CLI to load only the servers Zeo hands it, which are the ones
+  the jail chose, plus Zeo's own (patch 0251).
+- **A reopened thread's context ring could stay empty.** The occupancy of a reopened thread only
+  travelled with the account's quota bars, and the quota request of a kyomei account shared by
+  every project could be refused (HTTP 429), so no bar and no occupancy arrived. Claude Agent
+  (Plus) now shares one quota sample per account instead of one per project folder, and sends the
+  occupancy on its own when no bar comes back. Fixed in Claude Agent (Plus); Zeo needs no change
+  for it.
+
 ## [0.42.2] — 2026-12-02
 
 Same Zed snapshot (`e09d1f01`). A change of kyomei account now reaches the project's next thread
