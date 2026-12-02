@@ -17,6 +17,29 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.42.2] — 2026-12-02
+
+Same Zed snapshot (`e09d1f01`). A change of kyomei account now reaches the project's next thread
+without restarting Zeo, and an exhausted account offers a way to another one.
+
+### Fixed
+
+- **A new default account did not reach a project whose agent was already running.** The account
+  is handed over when the agent starts, and one agent serves every thread of the project. After
+  the default moved from account 2 to account 3, a new thread could still run, and stop, on account
+  2's exhausted weekly limit until Zeo restarted. A new thread now gets a fresh agent whenever the
+  project's account changed: a new default, the project's own choice, or its own login. Threads
+  already open keep theirs. The same holds with the jail on (patches 0248, 0250).
+- **The delivery log names the project.** `event=account_delivered` now carries the project root
+  and its Claude folder (patch 0248).
+
+### Added
+
+- **"Switch Account" on a usage-limit error.** When Plus or the TUI stops on the account's usage
+  limit, the error's tooltip names the account in use, and its menu offers the other kyomei
+  accounts (quarantined ones left out) and "Claude Accounts…". The choice becomes the project's
+  account, and the agent restarts and resumes the thread on it (patch 0249).
+
 ## [0.42.1] — 2026-12-02
 
 Same Zed snapshot (`e09d1f01`). A kyomei account that cannot be delivered no longer stops every
