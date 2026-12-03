@@ -17,6 +17,39 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.44.0] — 2026-12-03
+
+Zed snapshot `a95b361b` (unchanged). kyomei accounts move to another account by themselves when a
+project's quota threshold is reached, the accounts page shows each account's usage, the agent
+menu reaches the accounts and picks a project's own, and reopening Zeo no longer refuses Claude
+starts with "blocked". Needs kyomei 0.5.0 for the usage and the swap; an older kyomei keeps
+working without them.
+
+### Added
+
+- **The automatic account swap.** `claude_accounts.swap` (`five_hour`, `weekly`, `models`,
+  `pool`) sets when a project on a kyomei account moves to the account with the most room, and
+  `claude_accounts.projects_swap` gives a project its own thresholds. kyomei 0.5.0 does the swap
+  in place: a running thread goes on under the new account at its next request, with no error and
+  no restart. When no account has room the project stays where it is and Zeo shows a
+  notification, once per episode (patch 0255).
+- **Usage on the Claude Accounts page.** Each account shows its plan, extra usage, and a bar per
+  window -- 5 hours, the week, each model's week -- with when it starts over, how far it runs
+  ahead of its time and when it fills at that pace; Refresh reads the accounts that are due
+  (patch 0254).
+- **The agent menu reaches the accounts.** For Claude Agent (Plus) and the TUI, "Claude
+  Accounts…" opens the page and "Account for This Project" binds the project to one of kyomei's
+  accounts, the default, or its own login; the agent reloads on it (patch 0253).
+
+### Fixed
+
+- **Reopening Zeo refused Claude starts with "kyomei could not hand over the account
+  (blocked)".** Several threads restored at once ran several kyomei into the same project folder,
+  and one dropped was killed inside Claude Code's credential locks, which then blocked every start
+  into that folder for a minute. A folder now gets one delivery at a time, kyomei is never killed
+  mid-write, and a blocked delivery is tried once more (patch 0252; kyomei 0.5.0 also takes a lock
+  whose kyomei died at once).
+
 ## [0.43.0] — 2026-12-02
 
 Zed snapshot `a95b361b` (was `e09d1f01`; Zed 1.33.0). A jailed project's agent loads only the MCP
