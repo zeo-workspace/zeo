@@ -17,7 +17,12 @@ reasoning.
 
 ## [Unreleased]
 
-Zed snapshot `2ef6b6b4` (was `a95b361b`).
+## [0.46.0] — 2026-12-04
+
+Zed snapshot `2ef6b6b4` (was `a95b361b`). Seven more interface languages and most of the agent
+panel translated at last; MCP servers read their keys from the keyring through azukari, and the
+Secrets page finds keys left in plain text and moves them there; the plan card hides what is
+done. `USE=azukari` (on by default) pulls `app-crypt/azukari`.
 
 ### Added
 
