@@ -17,6 +17,19 @@ reasoning.
 
 ## [Unreleased]
 
+Zed snapshot `2ef6b6b4` (was `a95b361b`).
+
+### Added
+
+- **The plan card hides its completed items.** An eye in the plan card's header, beside
+  minimize, hides the steps already done, so a long plan shrinks as it finishes; the count in
+  the header still reads every step, and a plan that is all done says "All items completed"
+  instead of going blank (patch 0260).
+
+### Changed
+
+- Two messages Zed added for renaming a thread now say Zeo: "Title saved in Zeo. …" (patch 0025).
+
 ## [0.45.0] — 2026-12-04
 
 Zed snapshot `a95b361b` (unchanged). The automatic account swap is set from the panel and from
