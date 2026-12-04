@@ -33,6 +33,16 @@ Zed snapshot `2ef6b6b4` (was `a95b361b`).
   ("Review Changes", "Clear All", "Connection lost"…) never reached the catalog, and now speak
   the nine earlier languages too; so do modal and alert titles and the text of callouts
   (patches 0261, 0262).
+- **MCP servers read their keys from the keyring, with no wrapper to write.** A server whose
+  `env` holds a `secret://` reference is started through azukari, which reads the key from the
+  system keyring at start; without azukari installed the server is not started and Zeo says
+  which variables need it (patch 0270, `USE=azukari`).
+- **Keys left in plain text are found and moved.** The Secrets page lists MCP variables that hold
+  a key as written text — in Zeo's settings, an open project's `.mcp.json` or Claude Code's
+  `~/.claude.json` — and moves each to the keyring: Zeo's settings and `.mcp.json` are rewritten
+  (the old `.mcp.json` kept beside it), while for `~/.claude.json`, which Claude Code rewrites
+  while it runs, the value is stored and the entry to paste is copied (patch 0271,
+  `USE=azukari` with `USE=kekkai`).
 
 ### Changed
 
