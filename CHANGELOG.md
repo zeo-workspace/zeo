@@ -25,6 +25,14 @@ Zed snapshot `2ef6b6b4` (was `a95b361b`).
   minimize, hides the steps already done, so a long plan shrinks as it finishes; the count in
   the header still reads every step, and a plan that is all done says "All items completed"
   instead of going blank (patch 0260).
+- **Seven more interface languages:** 한국어 (Korean), 繁體中文 (Traditional Chinese), Polski,
+  Türkçe, Čeština, Українська and Português (Portugal), chosen in the Language page. Zeo's own
+  screens are translated and revised; Zed's own text is a machine translation, and the page
+  says so (patches 0263–0269).
+- **Much more of the agent panel is translated.** About 400 of its labels, buttons and messages
+  ("Review Changes", "Clear All", "Connection lost"…) never reached the catalog, and now speak
+  the nine earlier languages too; so do modal and alert titles and the text of callouts
+  (patches 0261, 0262).
 
 ### Changed
 
