@@ -17,6 +17,33 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.45.0] — 2026-12-04
+
+Zed snapshot `a95b361b` (unchanged). The automatic account swap is set from the panel and from
+the agent menu, reaches jailed projects too, and the accounts page names kyomei's accounts
+without assuming one provider. Needs kyomei 0.5.0 or later for the swap, as 0.44.0 did.
+
+### Added
+
+- **The automatic swap on the accounts page.** An "Automatic Swap" section switches it on and
+  off, sets the 5-hour, weekly and per-model thresholds with − and +, and chooses which accounts
+  may receive a project; a project's own thresholds are listed under the default. A change
+  reaches kyomei at once, for every folder whose policy it moved, without waiting for the next
+  start (patch 0257).
+- **"Automatic Swap for This Project" in the agent menu.** Use the Default, Off, or Own
+  Thresholds…, which copies the default into the project's own entry and opens the page to edit it
+  (patch 0258).
+- **Jailed projects swap too.** A jailed start hands kyomei the project's swap policy for the
+  jail's own Claude folder, and that folder follows later changes in the panel like any other;
+  0.44.0 swapped unjailed projects only (patch 0259).
+
+### Changed
+
+- **"Claude Accounts" is now "AI Accounts (kyomei)".** kyomei holds accounts of more than one
+  provider, so the page, the agent menu's entry and their texts no longer say Claude where the
+  subject is kyomei; the accounts are listed under a provider header ("Claude"), and the settings
+  keys stay `claude_accounts.*` (patch 0256).
+
 ## [0.44.0] — 2026-12-03
 
 Zed snapshot `a95b361b` (unchanged). kyomei accounts move to another account by themselves when a
