@@ -176,3 +176,16 @@ pairs, no other difference). The baseline went 327 → 251 with nothing added. T
 `///` doc comments that twin some Settings descriptions still say Zed in the schema
 hover text, as they did before.
 
+
+## Triaged 2026-12-05 against `c486b4eb` (bump to Zeo 0.46.0)
+
+`check-rebrand.sh` reported seven new literals. Operator's decision, 2026-12-05:
+
+| Text | Where | Decision |
+|---|---|---|
+| "permission for Zed to manage this binary was denied" | `managed_resources` (`ResourceAccessError::Denied`) | renamed in `0025`: the application asking for the permission is Zeo |
+| "Zed managed Node.js binary at {} failed check. Error: {}" | `node_runtime` | renamed in `0025`, like its twin "Zeo managed Node.js binary at {} failed check with output" of the 2026-11-18 re-triage |
+| "{label} all {operations} through Zed, from any requester. …" | `workspace` (managed-resources permission notice) | renamed in `0025`: the operations run through the application the user is in |
+| "ZedIndustries.Zed", ".Dev", ".Nightly", ".Preview" | `release_channel` (`app_id`, Windows) | **accepted** in `zed-literals.txt`: upstream's channels' AppUserModelIDs, never Zeo's. Zeo's own channel answers `dev.zeo.Zeo` there (`0021`, and `0127`'s installer gives Zeo's shortcuts that id), so these name Zed's installs and must stay as they are — an identifier, like the `dev.zed.Zed*` app ids beside them |
+
+The baseline went 258 → 262; the identity allowlist did not change (16).
