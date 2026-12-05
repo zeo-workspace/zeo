@@ -3,7 +3,7 @@
 Zeo is a **rebranded Zed**, delivered as a patch series over the exact Zed commit the
 `bentoo` overlay packages. It is deliberately **not a fork**: there is no vendored Zed
 here, no branch to rebase, no merge debt. What this repository holds is the brand, the
-specification, and the reasoning — the patches themselves live in `zed-patches`.
+specification, and the reasoning — the patches themselves live in `zeo-patches`.
 
 > **How this project relates to the others: [`../CLAUDE.md`](../CLAUDE.md).**
 
@@ -36,7 +36,7 @@ repository was deleted and recreated as a plain, empty, non-fork repository.
 
 The reason is the one the rest of this tree already proved: **a patch series states what
 it changes and fails loudly when upstream moves; a fork accumulates a debt that grows
-with every release.** `zed-patches` has carried sixteen patches - numbered to 0018, with
+with every release.** `zeo-patches` has carried sixteen patches - numbered to 0018, with
 real gaps - across daily snapshot bumps, `refresh.sh` preserving each patch's reasoning
 as it rebuilds the diff. The Zeo fork, on the same
 calendar, went three weeks without a rebase and was six snapshots behind when it was
@@ -53,7 +53,7 @@ describing `fork/`, `upstream/main`, `rerere`, or a daily rebase is from the fir
 | **`docs/REBRAND.md`** | survived whole: it is an inventory of constants and decisions, and constants do not care how the diff is delivered |
 | **story 002's nine commits** | survived as `format-patch` in `../zeo-archive/unpublished-commits/`, against snapshot `5f8a7413`; they need refreshing before adoption |
 | **story 001's five commits** | **did not survive** — they existed only in the deleted repository. `REBRAND.md` §1 documents all five, row by row, with rationale, so what was lost is the diff and not the reasoning |
-| **`scripts/sync-upstream.sh`** and its tests | gone with the fork model; `zed-patches`' `refresh.sh` and `bump.sh` do that job now |
+| **`scripts/sync-upstream.sh`** and its tests | gone with the fork model; `zeo-patches`' `refresh.sh` and `bump.sh` do that job now |
 
 ## Standing rules
 

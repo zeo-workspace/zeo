@@ -15,7 +15,7 @@ below is needed to *use* Zeo — only to iterate on it.
 ## The development way
 
 ```sh
-cd zed-patches
+cd zeo-patches
 bash scripts/prepare-tree.sh <PF>     # unpacks the packaged commit and applies the series
 cd work/zed-<commit>
 ```

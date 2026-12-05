@@ -43,7 +43,7 @@ sections below record the context and the specifications already known that will
 those stories.
 
 **Every phase ships as patches.** A story's output is one or more numbered patches in
-`zed-patches/patches/<PF>/`, applied by `app-editors/zeo`. Nothing here carries a branch
+`zeo-patches/patches/<PF>/`, applied by `app-editors/zeo`. Nothing here carries a branch
 of Zed, and no story may introduce one.
 
 ```mermaid
@@ -265,7 +265,7 @@ obligation.
 
 **Planned specifications:**
 
-- **Ebuild.** `app-editors/zeo`, sharing `zed-patches`' series and selecting its own
+- **Ebuild.** `app-editors/zeo`, sharing `zeo-patches`' series and selecting its own
   subset through `PATCHES+=()`. No file collision with `app-editors/zed`: the identity
   layer already separates the binary (`zeo` vs `zedit`) and the state directories, which
   is what makes coexistence work without a blocker. `metadata.xml`, clean `pkgcheck`,

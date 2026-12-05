@@ -154,7 +154,7 @@ did not change; a re-measurement that wants this class has to read across lines.
 
 ## Re-triaged 2026-11-18 against `96362135` (Zeo 0.14.0)
 
-The accepted list (`zed-patches/rebrand/zed-literals.txt`) had grown to **327** entries
+The accepted list (`zeo-patches/rebrand/zed-literals.txt`) had grown to **327** entries
 since the last triage, through bumps that accepted new literals without classifying
 them. Every one was classified against the rule above, reading the code around each
 ambiguous one:

@@ -21,7 +21,7 @@ and the impact. Expect an initial acknowledgement within a few days.
 ## Where a report belongs
 
 - **Introduced by Zeo** — a downstream patch, the rebrand, or the `zeo-bin` build:
-  report it here. Patches are listed per version in `zed-patches/patches/<PF>/series`.
+  report it here. Patches are listed per version in `zeo-patches/patches/<PF>/series`.
 - **Present in upstream Zed** as well: report it to Zed Industries through their own
   security policy. Zeo picks the fix up when the packaged Zed commit moves. Zeo is
   not affiliated with Zed Industries, so please do not send them Zeo-only issues.

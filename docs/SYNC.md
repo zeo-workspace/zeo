@@ -1,10 +1,10 @@
 # Staying current
 
 Zeo has no branch to sync. Staying current means the patch series still applies to the
-commit the ebuild packages — and that is `zed-patches`' job, not this repository's.
+commit the ebuild packages — and that is `zeo-patches`' job, not this repository's.
 
 ```bash
-cd zed-patches
+cd zeo-patches
 bash scripts/bump.sh            # refresh, verify, sync (dry run), check - writes nothing
 bash scripts/bump.sh --apply    # the same, and the sync writes for real
 ```
@@ -17,7 +17,7 @@ To ask whether anything has drifted without changing it:
 
 ```bash
 bash scripts/status.sh --offline        # from the workspace root
-bash zed-patches/scripts/check-sync.sh  # the patches alone
+bash zeo-patches/scripts/check-sync.sh  # the patches alone
 ```
 
 ## What survived from the fork era

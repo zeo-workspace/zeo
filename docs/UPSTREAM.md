@@ -11,7 +11,7 @@ Zeo copy of Zed's source: the base is whatever commit the `bentoo` overlay's
 | **Upstream** | `zed-industries/zed` |
 | **The pin** | `EGIT_COMMIT` in `app-editors/zeo` |
 | **Where the patches live** | [`zeo-workspace/zeo-patches`](https://github.com/zeo-workspace/zeo-patches), under `patches/<PF>/` |
-| **A tree to build against** | `zed-patches/scripts/prepare-tree.sh <PF>` — disposable, rebuildable |
+| **A tree to build against** | `zeo-patches/scripts/prepare-tree.sh <PF>` — disposable, rebuildable |
 
 **Never hardcode the commit anywhere else.** The scripts all parse it out of the ebuild,
 which is what keeps a bump from having to be repeated in five places.

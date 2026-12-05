@@ -287,5 +287,5 @@ Verified GPUI apps ([awesome-gpui](https://github.com/zed-industries/awesome-gpu
   overlay. *(Superseded: the Zeo fork project absorbed this plan — see
   [ROADMAP.md](ROADMAP.md), stories 004-005.)*
 - Flow reminders: `.epic/` never committed (gitignored); never push to
-  `zed-industries/zed`; Zeo changes land as patches in `zed-patches`, not as commits on a
+  `zed-industries/zed`; Zeo changes land as patches in `zeo-patches`, not as commits on a
   branch of Zed.

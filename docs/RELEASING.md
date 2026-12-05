@@ -42,16 +42,16 @@ newest first, one `## [X.Y.Z] — YYYY-MM-DD` heading per version, its changes u
 for a user — what they will see — and names the downstream patch it comes from
 (`(patch 0036)`), whose header carries the reasoning.
 
-**The heading is load-bearing.** `zed-patches/scripts/check-changelog.sh` looks for a
+**The heading is load-bearing.** `zeo-patches/scripts/check-changelog.sh` looks for a
 line starting `## [X.Y.Z] — ` (an em dash) for the packaged version, and
-`zed-patches/scripts/check-sync.sh` runs it, so `bump.sh` and `status.sh` report a
+`zeo-patches/scripts/check-sync.sh` runs it, so `bump.sh` and `status.sh` report a
 version with no section as drift. A mention in prose, a code block or an `###` heading
 does not count.
 
 ## Cutting a version
 
 1. Write the section in `CHANGELOG.md` and commit it in this repository.
-2. In `zed-patches`, move the series: `git mv patches/zeo-<old PF> patches/zeo-<new PF>`.
+2. In `zeo-patches`, move the series: `git mv patches/zeo-<old PF> patches/zeo-<new PF>`.
 3. `bash scripts/check-sync.sh` — the changelog check must pass before anything else moves.
 4. In the overlay, as the last edit: rename the ebuild, update the `["app-editors/zeo"]`
    entry's `version` in `.autoupdate/packages.toml`, run `scripts/sync-overlay.sh`, and
@@ -67,7 +67,7 @@ never replaced — extensions check compatibility against it.
 
 A `zeo-bin` release is a GitHub release of `zeo-workspace/zeo` tagged **`v<PVR>`** —
 `v0.1.1_p20261004`, or `v0.1.1_p20261004-r1` — which is the name the `zeo-bin` ebuild's
-`SRC_URI` expects. The build is `zed-patches/scripts/release-portable.sh <PF>`, which
+`SRC_URI` expects. The build is `zeo-patches/scripts/release-portable.sh <PF>`, which
 compiles in a Debian 12 container and packages `zeo-bin` together with the portable
 packages. That `zeo-bin` carries no `zeo-browser-host`, which is why the ebuild has no
 `browser-extension` flag. `release-zeo-bin.sh <PF>` is the Gentoo-host build used up to `-r1`:
@@ -78,9 +78,9 @@ Both scripts refuse, before building, a version whose changelog section is missi
 The release body is that version's section, taken from this file rather than rewritten:
 
 ```bash
-zed-patches/scripts/changelog-notes.sh <PF>    # the section's body, without its heading
+zeo-patches/scripts/changelog-notes.sh <PF>    # the section's body, without its heading
 gh release create v<PVR> -R zeo-workspace/zeo --verify-tag -t "Zeo <PVR>" \
-    -F <(zed-patches/scripts/changelog-notes.sh <PF>) <assets…>
+    -F <(zeo-patches/scripts/changelog-notes.sh <PF>) <assets…>
 ```
 
 `make-bin-release.sh` prints the full sequence once the tarball is written. Publishing is
