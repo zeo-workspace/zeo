@@ -17,6 +17,8 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.47.0] — 2026-12-05
+
 Zed snapshot `c486b4eb` (was `2ef6b6b4`). Fixes from a security audit of the series against
 Zed's thirteen published advisories — none of which the series had undone — plus smooth and
 kinetic scrolling and screen-reader support. Pair it with zeo-browser 0.3.1 and zeo-devtools
