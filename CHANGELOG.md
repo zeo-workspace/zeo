@@ -17,6 +17,43 @@ reasoning.
 
 ## [Unreleased]
 
+Zed snapshot `c486b4eb` (was `2ef6b6b4`). Fixes from a security audit of the series against
+Zed's thirteen published advisories — none of which the series had undone — plus smooth and
+kinetic scrolling and screen-reader support. Pair it with zeo-browser 0.3.1 and zeo-devtools
+0.3.1 to see a call's parameters, and keep Always allow, outside Zeo's own window.
+
+### Security
+
+- **A jailed agent can no longer reach Zeo through nested project settings.** Only a project's
+  root `.zed` is read-only inside the jail, so an agent could write `sub/.zed/settings.json` or
+  `.vscode/tasks.json` and Zeo, outside the jail, would apply it — an external formatter run on
+  save, for example. For a jailed project Zeo now treats every such file the jail can write as
+  absent and logs it once (patch 0277).
+- **Approving from the browser or the devtools panel shows what you approve.** A permission
+  request reaches them with the call's kind and parameters, as Zeo's own card shows them; a
+  client that is not sent them (zeo-browser or zeo-devtools 0.3.0, the dev server) is no longer
+  offered Always allow, and Zeo refuses it if one sends it anyway (patches 0276, 0063).
+- **A git command Zeo refuses for a jailed agent stays refused** whatever `GIT_DIR` the project's
+  environment names (patch 0190).
+- **A secret's variable name is checked before azukari starts an MCP server**: a name azukari
+  would read as an option refuses the start instead (patch 0270).
+
+### Added
+
+- **Smooth scrolling.** A wheel notch glides for 120 ms instead of jumping, and a touchpad fling
+  keeps coasting on Linux; touching the pad again (Wayland) or pressing a key stops it.
+  `"smooth_scroll": { "wheel": true, "duration_ms": 120, "kinetic": true }` turns either off;
+  reduce motion turns both off (patches 0274, 0275).
+- **Screen readers.** `accessible_mode` (off by default) now also turns on the accessibility
+  tree, so Orca and other screen readers can read Zeo's interface after a restart; the
+  `ZED_EXPERIMENTAL_A11Y` variable still forces it on or off. The editor and the terminal are
+  not readable yet (patch 0272).
+
+### Changed
+
+- 42 new interface strings of this Zed snapshot are in the catalog, machine-translated in the
+  fifteen other languages (patch 0273); three of its new messages say Zeo (patch 0025).
+
 ## [0.46.0] — 2026-12-04
 
 Zed snapshot `2ef6b6b4` (was `a95b361b`). Seven more interface languages and most of the agent
