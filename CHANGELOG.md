@@ -17,6 +17,66 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.48.0] — 2026-12-06
+
+Zed snapshot `344bcda0` (was `c486b4eb`). A thread's row shows one tag, the one you choose; what
+one thread sends to another arrives as a quotation; an SVG can open as the picture it is; more
+files have an icon. Five fixes besides: drops that were ignored, shortcuts on dead keys, unsent
+prompts lost at a restart, and MCP servers that could not find `npx`. Four of them are Zed pull
+requests still open upstream, carried until they land.
+
+### Added
+
+- **A thread's primary tag.** A tagged thread's row in the sidebar shows one tag, its primary
+  one, and a "+" when the thread has more, instead of up to three chips and "+N" in the space of
+  the title; the tooltip still names every tag, primary first. Choose it in the Tags picker with
+  Ctrl+Enter or the star at the end of a row; choosing the same tag again gives the choice back.
+  Until you choose, it is the first tag in key order, the one the row already drew first. The
+  `#tag` filter still matches every tag of a thread (patch 0282).
+- **An SVG can open straight in its preview.** `"svg_preview": { "open_svg_files_in_preview":
+  true }` (off by default; on the Miscellaneous settings page, beside Markdown's) opens an `.svg`
+  file as its picture. "Open Source", a button in the preview's corner and a command, opens the
+  text in the same pane, and the file keeps opening as text until its last tab is closed. An SVG
+  with unsaved changes keeps its editor and gets the preview beside it (patches 0281, 0288).
+- **More files have an icon.** The default icon theme now knows more of the files Zeo opens:
+  more C++, Python, Kotlin, Ruby, shell and template suffixes, `.patch` and `.rej`, settings
+  files (`.env`, `.cfg`, `.properties`, desktop entries, systemd units), `.proto` and GLSL, and
+  archives, packages and checksum files. No new drawings; an icon theme extension still covers
+  the languages that have none (patch 0280).
+- **From Zed: the terminal's menu opens its text in an editor.** "Open Output in Editor" and
+  "Open Selection in Editor" in the terminal's context menu, in all sixteen languages
+  (patch 0278).
+
+### Changed
+
+- **What another thread said arrives as a quotation.** The reply or summary that Send to Parent
+  puts in the parent's composer, and the summary that Summarize Session's New Thread opens with,
+  are Markdown quotations now, as a sub-thread's opening text already was, so the other
+  thread's words and yours stay apart once sent. Copy still gives plain text (patch 0279).
+- The six new strings of the SVG preview and the primary tag are in the catalog,
+  machine-translated in the fifteen other languages (patch 0289).
+
+### Fixed
+
+- **A file dropped right after typing is no longer ignored.** A drop from another application
+  made just after a key press found nothing under it and did nothing (patch 0283, Zed PR
+  #67928).
+- **Shortcuts on a dead key work.** On layouts where the key is a dead key — the grave accent
+  on Brazilian ABNT2 and US-International — Ctrl+` and its like never reached the keymap, on
+  Wayland and X11 alike (patch 0284, Zed PR #66837).
+- **An external agent's thread keeps its unsent prompt across a restart.** Text typed and not
+  sent in a Claude Agent (Plus) or TUI thread that already had messages was lost when Zeo
+  closed; it is saved and comes back, and a sent message does not (patch 0285, Zed PR #67745).
+- **A file dropped from Nautilus lands on X11.** Nautilus 50 offers plain text before the file
+  list, so its drop arrived as a path in text and not as a file (patch 0286, Zed PR #66544).
+- **A local MCP server finds `npx` and `uvx` when Zeo is opened from the desktop.** Started from
+  the launcher, Zeo lacks the login shell's `PATH`, so a server configured as `npx -y …` never
+  started and timed out. A local server now inherits `PATH` and the version managers' homes
+  (nvm, fnm, Volta, asdf, mise, pnpm, Bun, Deno, pyenv, pipx, rbenv, rustup/cargo, Go, the JDK,
+  SDKMAN) from the project's shell, and nothing else: no other variable, never a `secret://`
+  reference, and the server's own `env` wins. Anything else it needs goes in its `env`
+  (patch 0287).
+
 ## [0.47.0] — 2026-12-05
 
 Zed snapshot `c486b4eb` (was `2ef6b6b4`). Fixes from a security audit of the series against
