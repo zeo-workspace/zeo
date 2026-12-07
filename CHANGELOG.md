@@ -17,6 +17,58 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.50.0] — 2026-12-07
+
+A colour per project; Zeo becomes the one place your MCP servers are set, with their keys in the
+vault; a jail no longer sees a project's `.env` files; and a project can run on a one-year setup
+token from Claude Code, as an opt-in with its costs spelled out. It needs kyomei 0.7.0.
+
+### Added
+
+- **A colour per project.** "Project Colour" in a project's menu in the threads sidebar tints
+  its window's title bar and status bar and puts a dot beside its name in the sidebar, so a window
+  says which project it is at a glance. Eight colours or None; any `#rrggbb` in `project_colors`
+  in your settings. It lives in your settings only, never in the project, so it recolours nobody
+  else's editor, and the bars' text stays readable on any colour, light theme or dark (patch
+  0300).
+- **The Secrets page says where each secret is used** -- an MCP server, every jail, or one
+  project's jail -- and lists the keyring items azukari can resolve that Zeo did not create (made
+  with `secret-tool`, say), read-only: Zeo never reads their value or deletes them. Three examples
+  instead of one (patch 0296).
+
+- **One-year setup tokens, opt-in.** The AI Accounts page gains a "Setup Tokens" section, off by
+  default, whose warning stays on screen: a setup token cannot be renewed (a year, then a new one),
+  its usage cannot be read so the automatic swap never picks it, whoever holds it keeps access
+  until it is revoked at claude.ai/settings/claude-code, and kyomei cannot tell whose account it
+  is. With the option on, "Add a Setup Token…" asks for a name, then opens a terminal running
+  `kyomei add --setup-token --alias <name>`, where you paste the token from `claude setup-token`
+  with echo off; the token never passes through Zeo. Such an account's row says it is a setup
+  token and when it expires, its usage reads as not available, and Renew is off. Choose it for a
+  project like any account: it reaches the running agent in place (patches 0292, 0293).
+
+### Changed
+
+- **Zeo is the one source of your Claude sessions' MCP servers.** At the first start of this
+  version the servers of `~/.claude.json` and of your enabled plugins (figma, resend, cloudflare
+  here) are copied into Zeo's settings -- a name Zeo already has keeps Zeo's entry -- and from then
+  on every Claude session loads only the servers Zeo hands it, jailed or not: the list Zeo shows is
+  the list that runs. Each project folder's old copy of the host's list moves to its backups at the
+  project's next start. A server added later with `claude mcp add` is ignored; add it in Zeo
+  (patch 0298).
+- **A key typed in plain text in an MCP server's `env` goes to the vault at once**, when azukari is
+  installed: the value is stored in the system keyring and the variable then holds its
+  `secret://` reference, which Zeo resolves when it starts the server (patch 0299).
+- **A jail sees the project's `.env` files as empty files** (`.env`, `.envrc`, `.env.local`...),
+  so a key kept in one stays out of the agent's reach. Templates such as `.env.example` stay
+  readable. On by default; "Hide the .env Files" on the Agent Sandbox page turns it off per
+  project (patch 0297).
+- **The context ring's five-hour arc stays current during a long turn** on a kyomei account: it
+  takes kyomei's own reading when that is newer than the agent's (patch 0294).
+- **The "Zeo" badge marks the interface language and the smooth-scrolling settings**, which were
+  Zeo's without saying so (patch 0295).
+- **Zeo with the kyomei flag needs kyomei 0.7.0** or later. **The browser-extension flag now needs
+  the kekkai flag**: without it the extension's patch did not apply.
+
 ## [0.49.0] — 2026-12-07
 
 Changing a project's kyomei account no longer restarts its agent, and Zeo names the account the
