@@ -17,6 +17,30 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.49.0] — 2026-12-07
+
+Changing a project's kyomei account no longer restarts its agent, and Zeo names the account the
+project really runs on.
+
+### Changed
+
+- **A new kyomei account reaches the running agent in place.** Choosing another account for a
+  project -- "Account for This Project" in the agent menu, "Switch Account" beside a usage-limit
+  error, the AI Accounts page, or `settings.json` -- writes the new account's badge into the Claude
+  folder the agent already uses, and its next request goes out on it. The thread is not reloaded
+  and nothing restarts, inside a jail too. Beside a usage-limit error the stopped turn is retried
+  when the agent can retry one; otherwise your next message goes out on the new account. The agent
+  still restarts when the project goes to its own login, when kyomei refuses the account (the new
+  start says why), or for a session started before this version (patches 0290, 0291).
+
+### Fixed
+
+- **The agent menu named the account the settings asked for, not the one in use.** After
+  kyomei's automatic swap moved a project to another account, the menu and the usage-limit switch
+  still named the old one. Zeo now reads back every minute which account kyomei put in each
+  project's folder -- its swap, or a `kyomei deliver` typed by hand -- and names that one
+  (patch 0290).
+
 ## [0.48.0] — 2026-12-06
 
 Zed snapshot `344bcda0` (was `c486b4eb`). A thread's row shows one tag, the one you choose; what
