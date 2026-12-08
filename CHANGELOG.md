@@ -17,6 +17,33 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.51.0] — 2026-12-08
+
+The project colour can be chosen from anywhere, an extension's MCP server can keep its key in the
+vault, and a key already in plain text when Zeo starts is moved without waiting.
+
+### Added
+
+- **Choose a project's colour from the command palette or the title bar.** `workspace: set
+  project color` opens a picker with the eight colours and None, the current one checked; a right
+  click on the project's name in the title bar opens the same picker (the left click still opens
+  Recent Projects, and its tooltip now says so). 0.50.0 offered it only in the sidebar's project
+  menu (patch 0301).
+- **Secrets in an extension's MCP server settings.** A value written as `secret://SERVICE/ACCOUNT`
+  in `context_servers.<id>.settings` is resolved from the vault by Zeo before the extension reads
+  it, so a key the extension passes as an argument no longer has to sit in `settings.json`. Only
+  the extension's own servers get it: one extension cannot read the secrets of another's server.
+  A reference the vault cannot answer reaches the extension as written (patch 0303).
+
+### Changed
+
+- **A key left in plain text in an extension server's settings moves to the vault**, as an MCP
+  server's `env` key has since 0.50.0, and without needing azukari (patch 0304; with azukari and
+  kekkai).
+- **The move to the vault also runs once when Zeo starts.** 0.50.0 already reached such keys in
+  practice, through another part of start-up; now it does not depend on it (patch 0302; with
+  azukari and kekkai).
+
 ## [0.50.0] — 2026-12-07
 
 A colour per project; Zeo becomes the one place your MCP servers are set, with their keys in the
