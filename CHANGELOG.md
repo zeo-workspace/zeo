@@ -17,6 +17,41 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.53.0] — 2026-12-09
+
+The project colour has a place in the settings window, a secret is saved with two fields, and
+updating Zeo now brings its companion packages along.
+
+### Added
+
+- **Project Colours in the settings window.** Settings › Appearance › Project Colours lists the
+  projects of the window you opened the settings from, and every other project that has a colour,
+  each with the eight colours and "None". Searching the settings for "project color" finds it. A
+  colour outside the palette is still written in `settings.json` as `#rrggbb` (the page links to
+  it) and is shown as "Custom". The sidebar's project menu, the command palette and the title
+  bar's right click keep working and write the same setting (patch 0312).
+
+### Changed
+
+- **The secret form opens with two fields.** Settings › Secrets (and "Add a Secret" on the Agent
+  Sandbox page) asks for a name and a value; "Add Field" adds a pair of a key and a value for
+  anything more. The key says what the pair is: `account` for the second half of the reference
+  (`secret://NAME/ACCOUNT`; without it the account is `default`, and a name typed
+  `github/token` carries it already), `variable` and `hosts` for a secret a jail may use, and any
+  other key for one more secret under the same name -- `user` beside a password becomes
+  `secret://NAME/user`, a keyring item of its own. With hosts and no variable, the variable is
+  made from the name (`github/token` gives `GITHUB_TOKEN`); hosts are never guessed. Secrets
+  already saved are untouched: to replace one, type its name as `service/account` (patch 0313).
+
+### Packaging
+
+- **`app-editors/zeo` and `zeo-bin` require their companion packages at the versions this release
+  needs**, so updating Zeo updates them too instead of leaving a feature failing at run time:
+  `claude-agent-acp-plus` 0.41.0 (was 0.26.0), `claude-agent-acp-tui` 0.17.9, `kekkai` 3.7.1-r1
+  and, for the source package, `zeo-browser` 0.3.0 (all three were accepted at any version);
+  `kyomei` stays at 0.7.0. A check in the patch repository now fails when either ebuild asks for
+  less than the series needs.
+
 ## [0.52.0] — 2026-12-09
 
 Translations can be imported as files, a crashed MCP server comes back by itself, and a window no
