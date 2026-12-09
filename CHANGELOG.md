@@ -17,6 +17,46 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.52.0] — 2026-12-09
+
+Translations can be imported as files, a crashed MCP server comes back by itself, and a window no
+longer keeps a hidden set of MCP servers for every project opened into it.
+
+### Added
+
+- **Import a translation file.** Settings › Language › Translation Files imports a `.ftl`
+  translation into `~/.local/share/zeo/translations/<language>/`, exports the English template a
+  translator starts from, and removes an imported language. A file for a language Zeo ships
+  changes only the phrases it contains; a language Zeo does not ship becomes available, falling
+  back to English where the file says nothing. Saving the file applies it within two seconds with
+  no restart, and a save that does not parse keeps the last good text and lists the file, with the
+  line, under Files Left Out. The language picker marks such a language "(user file)", since a
+  translation file can change what any button says. Packages can ship languages in
+  `/usr/share/zeo/translations/`; the user's copy of a language wins (patches 0308, 0309).
+
+### Fixed
+
+- **A window no longer keeps a hidden copy of every MCP server.** With "On New Window: Launchpad",
+  opening a project into the launchpad's window from the command line (`zeo -e <folder>`) kept the
+  empty launchpad alive and unreachable, with a full set of local MCP servers started in your home
+  folder: one more set for every project opened that way (measured: 9 sets, about 2 GiB, after a
+  day). The launchpad is now closed with its servers when a project takes the window; one with an
+  unsaved tab is kept (patch 0305).
+- **A local MCP server whose process dies is restarted.** It used to stay "running" with every tool
+  call failing after a 30 or 60 second wait, until Zeo was restarted. Now Zeo restarts it once; if
+  it dies again within a minute, it is shown in error with the reason instead of being restarted in
+  a loop, and turning it off and on tries again (patch 0306).
+- **An MCP server entry already wrapped in azukari by hand starts.** An entry whose command was
+  `azukari --env NAME -- <server>`, as the Secrets page used to suggest, was wrapped a second time
+  and refused to start; it now starts as written, and a reference its own `--env` list leaves out is
+  reported in the log (patch 0307).
+
+### Changed
+
+- **Zeo's reasons for an MCP server not running are translated** on the MCP Servers page: the
+  crash-loop stop (now with "Turn it off and on to try again"), "azukari is not installed" and "a
+  variable name azukari cannot use". The log keeps them in English (patches 0310, 0311).
+
 ## [0.51.0] — 2026-12-08
 
 The project colour can be chosen from anywhere, an extension's MCP server can keep its key in the
