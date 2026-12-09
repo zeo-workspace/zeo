@@ -42,9 +42,6 @@ updating Zeo now brings its companion packages along.
   `secret://NAME/user`, a keyring item of its own. With hosts and no variable, the variable is
   made from the name (`github/token` gives `GITHUB_TOKEN`); hosts are never guessed. Secrets
   already saved are untouched: to replace one, type its name as `service/account` (patch 0313).
-
-### Packaging
-
 - **`app-editors/zeo` and `zeo-bin` require their companion packages at the versions this release
   needs**, so updating Zeo updates them too instead of leaving a feature failing at run time:
   `claude-agent-acp-plus` 0.41.0 (was 0.26.0), `claude-agent-acp-tui` 0.17.9, `kekkai` 3.7.1-r1
