@@ -17,6 +17,44 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.54.0] — 2026-12-10
+
+Zed snapshot `1ca4abb3` (was `344bcda0`), forty-five upstream commits. Nothing new of Zeo's own:
+this release follows Zed, and Zed changed two things you will notice. It removed the Inline
+Assistant, and it moved GPUI, the toolkit that draws the window, into a repository of its own.
+
+### Changed
+
+- **From Zed, among others:** every family of Mermaid diagram is drawn with the editor's theme;
+  the active part of a text being composed with an input method is highlighted on Wayland;
+  language servers can preselect a completion; pasted blocks that begin with an empty line keep
+  their indentation; the agent connects with ACP SDK 5.7.0; a crash on Linux processors without
+  the instructions `chacha20` assumed is fixed.
+- **The composer's controls keep their places.** Zed now puts the effort after the model itself,
+  as Zeo did (patch 0135); Zeo still keeps effort on the right, out of the response controls on
+  the left.
+- **"Share with Agent" in a terminal's menu needs no selection**, as before. Zed now shows its
+  own agent entries there only when text is selected; Zeo's entry is kept apart from that rule
+  (patch 0214).
+- **Translations follow the snapshot.** 367 phrases Zed no longer shows left the sixteen
+  catalogs; the five new ones, all from Zeo's settings pages, are drafted in the fifteen
+  languages and wait for a native review like the rest.
+- **Packaging:** GPUI is a second source archive, unpacked inside the Zed tree before the patch
+  series is applied, because six patches change it (smooth and kinetic scrolling, the floating
+  controls, three fixes carried from open Zed pull requests). Patch 0314 makes the build read it
+  from there. Nothing is fetched at build time.
+
+### Removed
+
+- **The Inline Assistant**, removed by Zed (zed-industries/zed#68032): the prompt that rewrote a
+  selection in the editor or in a terminal. Threads in the agent panel are not affected.
+
+### Fixed
+
+- **A build without the `kekkai` USE flag and with `voice` applies again.** The snapshot removed
+  a line that separated two patches' additions in `main.rs`; voice input now starts a few lines
+  further down, next to nothing another flag adds (patch 0067).
+
 ## [0.53.0] — 2026-12-09
 
 The project colour has a place in the settings window, a secret is saved with two fields, and
