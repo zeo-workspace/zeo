@@ -85,3 +85,23 @@ gh release create v<PVR> -R zeo-workspace/zeo --verify-tag -t "Zeo <PVR>" \
 
 `make-bin-release.sh` prints the full sequence once the tarball is written. Publishing is
 a human step each time.
+
+## Building for macOS (arm64, not yet released)
+
+There is no Mac here, and the Xcode/SDK licence keeps the SDK on Apple hardware, so the
+macOS build is the one step that runs remotely: this repository's
+`.github/workflows/macos-build.yml`, dispatched by hand, never on push (hub
+`docs/ZEO-PLATFORMS-PROPOSAL.md`, M3). Everything before it runs here:
+
+```bash
+zeo-patches/scripts/darwin-check.sh <PF> --platform macos   # after test.sh: the macOS selection type-checks
+zeo-patches/scripts/release-macos.sh <PF> --kekkai <prepared kekkai tree>
+```
+
+`release-macos.sh` stages `zeo-src-<PVR>-macos.tar.gz` -- the Zed tree with the macOS patch
+selection, kekkai's tree, `release/macos/build.sh` and its pinned inputs -- and prints its
+sha256. Uploading it, and dispatching the workflow with its URL and that sha256, are two
+publications, each asked for. The workflow builds, tests and bundles (unsigned, ad hoc), and
+leaves `Zeo-<PVR>-aarch64.dmg`, the kekkai binary, `build-info.txt` and `SHA256SUMS` as an
+artifact with a provenance attestation. Promoting them to a release is a later, separate
+step, and the first DMG is published only after a person with a Mac has run it (M4).
