@@ -17,6 +17,21 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.56.0] — 2026-12-12
+
+### Changed
+
+- **One fork of the whole thread, the one that works:** where Zeo's fork from a turn is offered,
+  upstream's "Fork Thread" entry in the options menu is hidden; agents without a cut point keep it
+  (patch 0319). With Plus up to 0.42.3 that entry produced an empty copy; Zeo's fork from a turn
+  and Summarize Session → new thread cover its cases.
+
+### Added
+
+- **A forked sub-thread shows what it inherited:** the "Inherited N messages" band opens the
+  parent's messages up to the fork, read-only and closed by default (patch 0320). Nothing more is
+  sent to the agent.
+
 ## [0.55.0] — 2026-12-11
 
 Zed snapshot `3eac46f5` (was `1ca4abb3`), seventeen upstream commits, and the first pieces of
