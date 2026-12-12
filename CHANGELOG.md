@@ -17,6 +17,45 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.55.0] — 2026-12-11
+
+Zed snapshot `3eac46f5` (was `1ca4abb3`), seventeen upstream commits, and the first pieces of
+Zeo for macOS. On Linux nothing of Zeo's changes on screen; the macOS work builds into the Linux
+package but stays inert there.
+
+### Added
+
+- **Groundwork for Zeo on macOS** (no macOS build is published yet): the zeo channel is packaged
+  as `Zeo.app` and `Zeo-<arch>.dmg`, with the `zeo` command and Install CLI linking
+  `/usr/local/bin/zeo` (patch 0315); off Linux, a jail default kekkai cannot apply there (the
+  limits, the host view) is skipped and named in the lock's popover instead of refusing the
+  start, while a project's own explicit choice still refuses (patches 0316, 0317); and a task
+  that ends out of view raises the Dock badge and a notification from Zeo itself, since
+  zeo-systray is Linux-only (patch 0318). Linux behaves exactly as before.
+
+### Changed
+
+- **From Zed, among others:** opening a project in a dev container now asks for worktree trust
+  first; git refuses commit references, branch names and revisions that begin with a dash; a
+  panic when soft wrap split a fold placeholder is fixed; the debugger's session menu shows when
+  the panel is docked to the side; C++ functional casts highlight builtin types; commit links
+  decode the revision; the agent connects with ACP SDK 5.8.0.
+- **Forking a thread.** Zed can now fork an external agent's thread at the end of the
+  conversation (behind its ACP beta flag, for agents that fork with a cursor). Zeo's own fork
+  from a turn and to a sub-thread work as before; where both exist, the agent menu lists Zed's
+  "Fork Thread" after Zeo's entries (patches 0070, 0073).
+- **MCP servers reached over ACP** answer a missing server or a failed backend with the codes
+  ACP SDK 5.8.0 now uses (patch 0149); the Claude Agent (Plus) adapter does not depend on them.
+- **Translations follow the snapshot.** One phrase Zed no longer shows left the catalogs; four new
+  ones (Fork Thread, the context window's size, and two lines of the trust dialog for dev
+  containers) are drafted in the fifteen languages and wait for a native review like the rest.
+
+### Removed
+
+- **Patch 0283** (a file dragged in from another application after a key press was ignored):
+  the fix is in GPUI itself since this snapshot (zed-industries/zed#67928), so Zeo no longer
+  carries it. The behaviour stays.
+
 ## [0.54.0] — 2026-12-10
 
 Zed snapshot `1ca4abb3` (was `344bcda0`), forty-five upstream commits. Nothing new of Zeo's own:
