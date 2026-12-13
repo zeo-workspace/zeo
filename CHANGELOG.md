@@ -17,6 +17,23 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.57.0] — 2026-12-12
+
+### Added
+
+- **Copy part of a thread, or all of it, as Markdown:** each message's menu offers "Copy From
+  Here", then "Copy Through Here" on another message, and copies everything between them; the
+  options menu gains "Copy Thread as Markdown" beside "Open Thread as Markdown" (patch 0321).
+- **Shift-click picks the default agent:** in the + menu, Shift-click on an agent makes it the
+  one new panels start with, marked by a pin (patch 0322).
+- **Compressed text files open read-only:** a `.gz`, `.zst` or `.bz2` file opens as its text,
+  read-only, up to 2 GiB; archives (`.tar.gz`, `.tgz`, `.zip`) are refused with a notice. Plain
+  files load as before, measured (patch 0323).
+- **Start in Bypass, inside the jail only:** a project running in kekkai (ai-jail) can start its
+  agent in bypass mode from its jail page; outside the jail the setting is never used, not even
+  as a default (patch 0324, USE `kekkai`).
+- The new strings in sixteen languages, drafted without native review (patch 0325).
+
 ## [0.56.0] — 2026-12-12
 
 ### Changed
