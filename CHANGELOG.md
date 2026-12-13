@@ -17,6 +17,23 @@ reasoning.
 
 ## [Unreleased]
 
+### Added
+
+- **Jupyter notebooks open in the notebook editor:** an `.ipynb` opens as cells, not JSON, for
+  everyone; `"feature_flags": {"notebooks": "off"}` turns it off (patch 0331).
+- Rich outputs (images, HTML) are kept when a notebook is saved (patch 0326, Zed PR #63064).
+- An image output shrinks to fit a narrow notebook or editor (patch 0327, Zed PR #64349).
+- SVG outputs render as images (patch 0328, Zed PR #62889).
+- The notebook's cell list has a vertical scrollbar (patch 0329, Zed PR #65469).
+- A local kernel starts with the project's environment (patch 0330, Zed PR #62422).
+- The new strings in sixteen languages, drafted without native review (patch 0332).
+
+### Known issues
+
+- A notebook shows as modified as soon as it opens, and closing it asks to save. This comes
+  from upstream Zed; removing the false mark alone would let new kernel outputs go unsaved
+  without a prompt (Zed PR #65758, closed), so it stays until real change tracking exists.
+
 ## [0.57.0] — 2026-12-12
 
 ### Added
