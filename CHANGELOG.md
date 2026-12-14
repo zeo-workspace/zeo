@@ -17,6 +17,31 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.59.0] — 2026-12-14
+
+### Added
+
+- **Claude Code's hooks run for the native agent too:** the hooks in Claude Code's own settings
+  files now apply to Zed's built-in agent -- `PreToolUse` can refuse a tool call, let it through
+  without asking, or force the question; `PostToolUse` sees the tool's output; `Stop` runs when
+  the agent finishes. Hooks see Zed's tools under Claude Code's names (`Bash`, `Edit`…), a deny
+  rule in the settings still wins, and a project's own hooks run only in a trusted project
+  (patches 0342, 0343).
+- The native agent is shown as **"Zed Agent (Plus)"** while Zeo's extras for it -- so far,
+  the hooks above -- are on; `"agent": {"zeo_extras": false}` turns them off, and the agent
+  behaves as upstream's and is shown as "Zed Agent" again. Translated into the sixteen languages
+  (patches 0342, 0344).
+- **A kyomei team member's accounts on the AI Accounts page and in the agent menu:** the
+  accounts a team coordinator gives this machine (kyomei 0.8.0) are listed after the machine's
+  own, as `t1`, `t2`…, and a project can be put on one. A machine that keeps only the team's
+  accounts no longer sees an empty page. The coordinator renews and removes them, so the page
+  offers neither (patches 0366, 0367).
+
+### Fixed
+
+- Zeo builds again with the `kyomei` USE flag and without `kekkai`: since 0.50.0 the AI Accounts
+  page needed two things only the jail's patches bring (patch 0368).
+
 ## [0.58.1] — 2026-12-14
 
 ### Fixed
