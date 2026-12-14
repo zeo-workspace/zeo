@@ -17,6 +17,22 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.59.1] — 2026-12-14
+
+### Fixed
+
+- **A hook's "ask" now asks for every tool.** A `PreToolUse` hook that answered `ask` only
+  reached the tools that prompt on their own, so a read, a search or an edit inside the project
+  ran without the question. The native agent now asks before running any tool a hook asks
+  about; a deny rule in the settings still refuses it first (patch 0369).
+- **An `always_confirm` rule now outranks a hook's "allow".** A hook that allowed a call
+  skipped the question even for a command the settings say must always be confirmed; it now
+  skips only the default question, as in Claude Code (patch 0369).
+- **Stop now interrupts a hook still running** and a hook's pending question, instead of
+  waiting for the hook's timeout (patch 0369).
+- **Hooks are off on a remote project**, where they ran on this machine against the other
+  machine's paths; Zeo logs a warning once (patch 0369).
+
 ## [0.59.0] — 2026-12-14
 
 ### Added
