@@ -17,6 +17,8 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.58.0] — 2026-12-14
+
 ### Added
 
 - **Jupyter notebooks open in the notebook editor:** an `.ipynb` opens as cells, not JSON, for
@@ -38,6 +40,22 @@ reasoning.
 - A thread warns when its project brings hooks you never reviewed, with **Review Hooks…** and
   **Mark Reviewed**; nothing is blocked (patches 0335, 0339).
 - The new strings in sixteen languages, drafted without native review (patches 0338, 0340).
+
+- **Spell check in the agent composer:** a misspelled word gets a wavy underline, and a right
+  click offers corrections, Add to Dictionary and Ignore in This Message. Offline, with the
+  Hunspell dictionaries the system already installs; on by default, a switch on the agent page
+  (patches 0350–0352).
+- **Automatic accents:** a word typed without its one accented spelling gets it when it ends
+  (`nao ` → `não `), and Backspace takes it back; on by default (patches 0354–0356).
+- **Autocorrection**, off by default: a word with exactly one correction one edit away is fixed
+  when it ends (patches 0358, 0359).
+- **Suggestion strip and next-word prediction**, both off by default: up to three words above
+  the composer, taken with Ctrl+Alt+1…3, learned only from the messages you send
+  (patches 0360–0362).
+- With the strip or prediction on, accents and autocorrection choose by the same learned
+  history (`isto e ` → `isto é `; patches 0363–0365).
+- The spell check strings in sixteen languages, drafted without native review (patches 0353,
+  0357, 0359, 0362, 0365).
 
 ### Known issues
 
