@@ -27,6 +27,17 @@ reasoning.
 - The notebook's cell list has a vertical scrollbar (patch 0329, Zed PR #65469).
 - A local kernel starts with the project's environment (patch 0330, Zed PR #62422).
 - The new strings in sixteen languages, drafted without native review (patch 0332).
+- **A tool call a Claude Code hook refused names the hook:** "Blocked by hook" and the hook's
+  event under the card (patches 0333, 0334; needs a Claude Agent (Plus) that stamps the refusal).
+- **Hooks view:** "Hooks…" in the agent menu lists the Claude Code hooks that apply to the
+  thread's session, by event, with their source; Add, Edit and Remove write through
+  `claude edit-hook`, never through the agent; managed policy locks the controls (patches
+  0335–0337; needs a Claude Agent (Plus) that offers `_claude/hooks/listing`).
+- Every change the Hooks view makes is recorded in Zeo's own history; **History** lists the
+  versions and **Restore** puts a settings file back (patch 0339).
+- A thread warns when its project brings hooks you never reviewed, with **Review Hooks…** and
+  **Mark Reviewed**; nothing is blocked (patches 0335, 0339).
+- The new strings in sixteen languages, drafted without native review (patches 0338, 0340).
 
 ### Known issues
 
