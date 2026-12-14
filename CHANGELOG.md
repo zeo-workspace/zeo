@@ -17,6 +17,14 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.58.1] — 2026-12-14
+
+### Fixed
+
+- Zeo builds again without the jail (USE `-kekkai`, and the Windows build): the Hooks view
+  from 0.58.0 needed it to find the project and its Claude folder. It now finds them as an
+  agent outside the jail does; a jailed agent still uses the folder the jail chose (patch 0341).
+
 ## [0.58.0] — 2026-12-14
 
 ### Added
