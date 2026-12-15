@@ -17,6 +17,27 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.59.2] — 2026-12-15
+
+### Fixed
+
+- **A hook sees the path a tool really touches.** For the native agent, `..` in a path is
+  resolved before the hook sees it, so `project/../../etc/passwd` no longer slips past a guard
+  that checks where a file lives. A `~/` path points to the home folder. A list of edits the
+  model sent as text reaches the hook as the list. A terminal command's folder becomes the
+  hook's `cwd` (patch 0370).
+- **`Stop` hooks no longer fire when a subagent finishes.** A subagent's turn runs
+  `SubagentStop` hooks, as in Claude Code, so a `Stop` hook runs once, when the agent you talk
+  to is done (patch 0370).
+- **A hook's "deny" holds even when the hook leaves a process running.** A hook that started
+  something in the background and then refused the call was taken as timed out, and the call
+  went through. A timeout or Stop now also ends everything the hook started. A hook's output
+  is capped at 1 MiB, and a hook listed in two settings files runs once (patch 0370).
+- **No settings file is read on the UI thread for every tool call** to find a project's hooks
+  (patch 0370).
+- **The question a hook's "ask" raises can be translated.** Its text was missing from Zeo's
+  string catalog. It shows in English until a translation is added (patch 0371).
+
 ## [0.59.1] — 2026-12-14
 
 ### Fixed
