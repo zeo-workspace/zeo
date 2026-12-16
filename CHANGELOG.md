@@ -17,6 +17,23 @@ reasoning.
 
 ## [Unreleased]
 
+### Fixed
+
+- **One warning when no account has room, not one per folder.** When every kyomei account
+  passed its threshold, Zeo showed a notification for each project folder on that account: 34
+  at once on 2026-12-15. The folders that run out together now share one notification per
+  account and window, which lists three project names and counts the rest (patch 0372).
+- **The warning names the project, not its Claude folder.** A project that had not started
+  since Zeo opened was shown as `~/.local/share/zeo/projects/<name>-<hash>/claude`. It is now
+  shown by its folder name (patch 0372).
+- **Restarting Zeo no longer repeats the warning.** What has already been announced is kept
+  on disk, so only a new episode is announced (patch 0372).
+
+### Added
+
+- **The warning says when an account has room again**: the account whose window resets
+  first, and at what time (patch 0372).
+
 ## [0.59.2] — 2026-12-15
 
 ### Fixed
