@@ -17,6 +17,36 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.61.0] — 2026-12-16
+
+Needs kyomei 0.9.0 or newer for everything below; with an older kyomei, Zeo behaves as 0.60.0.
+
+### Changed
+
+- **kyomei decides which account each project uses.** Zeo kept its own copy of that choice in
+  its settings, and the copy went stale when an account was removed with the kyomei CLI: on
+  2026-12-15 a project still asked for an account the keyring no longer had, and the agent
+  would not start. The choice now lives in kyomei, and Zeo reads it from there (patches 0373,
+  0375, 0376).
+- **Your account choices move into kyomei once.** The default account and each project's and
+  jail's account are carried from Zeo's settings into kyomei the first time Zeo starts with
+  kyomei 0.9.0 (patches 0375, 0376).
+- **The default account is the active one**: the account Claude Code on this computer is logged
+  in as. A project that has no account of its own uses it (patch 0375).
+- **The agent menu, the usage-limit card and the jail's account picker choose through kyomei**
+  (patches 0378, 0379).
+
+### Added
+
+- **The AI Accounts page shows the active account** and can make another account active
+  (patch 0377).
+- **Disable and Enable.** A disabled account is left out of the automatic swap but keeps its
+  login, and you can still choose it by hand (patch 0377).
+- **A project tied to an account that is gone is flagged on the page**, with a button for the
+  account that has the same e-mail address, or one to follow the active account (patch 0377).
+- **A change made with the kyomei CLI shows in Zeo within two seconds**, with no refresh
+  (patch 0373).
+
 ## [0.60.0] — 2026-12-15
 
 ### Fixed
