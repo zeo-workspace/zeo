@@ -17,6 +17,8 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.60.0] — 2026-12-15
+
 ### Fixed
 
 - **One warning when no account has room, not one per folder.** When every kyomei account
