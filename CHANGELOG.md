@@ -17,6 +17,87 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.62.0] — 2026-12-17
+
+### Security
+
+- **A jailed agent can no longer plant a hook that runs on your next commit.** The jail already
+  kept a repository's `.git` read-only, but the hooks a repository keeps in its own tree were
+  writable: a `core.hooksPath` folder inside the project, `.pre-commit-config.yaml`, `.husky/`
+  and lefthook's configs. They are now read-only inside the jail, for the project's root and
+  for every extra writable folder that is a repository. A writable folder whose `.git` the jail
+  cannot protect is named in Zeo's log at every start (`event=hooks_unsealed`), and the start
+  goes ahead (patch 0380).
+- **A malicious extension has fourteen fewer ways to misuse its WebAssembly sandbox.** Zed
+  7de85334 builds with wasmtime 48.0.11, which fixes RUSTSEC-2026-0633 to -0643 and -0646 to
+  -0648. Known advisories in the shipped dependency set drop from 74 to 60.
+
+### Added
+
+- **Only Zeo's settings, at one click.** The "Zeo" badge beside the settings search is a
+  toggle: on, the window lists only the pages and settings Zeo adds, and it works together with
+  the search. It stays on across restarts (`settings_ui.zeo_only`) (patch 0381).
+- **A page for the spell check languages.** Agent Configuration shows which languages the
+  composer checks and opens a page to add them from the installed Hunspell dictionaries, remove
+  them, and choose the primary one, whose words come first in the right-click suggestions.
+  Changes apply without a restart (patches 0382, 0383).
+- **Message History card.** Up on the composer's first line opens a card above it with this
+  thread's earlier messages, newest first, and a search field. Enter puts the chosen message in
+  the composer in place of the draft, Ctrl+Z right after brings the draft back, and Escape
+  closes the card and leaves the draft as it was (patches 0384, 0386).
+- **Ask on the Side.** Right-clicking a selection in an agent's message offers "Ask on the
+  Side", under "Open to a new sub-thread": a card opens with the selection quoted and an input
+  for the question. While a turn runs, the chevron beside the send button offers Queue and
+  Send, Send Immediately and Ask on the Side, and Alt-Enter in the composer asks on the side
+  directly: the draft moves into the card, the composer empties, and the turn keeps running.
+  Only agents that take side questions (`_claude/btw`, Claude Agent (Plus)) show these entries
+  (patches 0387, 0388).
+- **Sub-threads panel.** A thread with sub-threads gets a button in the agent panel's header
+  (a list icon and the count); it, or Ctrl-Alt-Shift-T, opens a column beside the conversation
+  with the parent's title and one row per sub-thread, with its status and time, newest first.
+  A click opens that sub-thread and the panel stays (patches 0389, 0390).
+- **How the Threads Sidebar shows sub-threads** (Settings › AI › General,
+  `agent.threads_sidebar.sub_threads`): nested under their parent with a guide line (the
+  default), hidden with a badge on the parent that opens the panel, or listed in the sidebar
+  when a parent is clicked, with a way back (the arrow or Escape) (patches 0389, 0390).
+
+### Changed
+
+- **Rebased onto Zed 7de85334 and GPUI ae352876.** Upstream now rewinds an ACP v2 session in
+  place (#68307); Zeo's own rewind-to-a-new-session hook was renamed so the two do not
+  collide. The X11 file-drop fix Zeo carried as 0286 is now in GPUI itself, so the patch is
+  gone. The Threads Sidebar's full-title tooltip from upstream now also shows on rows that are
+  running in the background or waiting for an answer (patches 0029, 0030).
+- **Fork and rewind from a turn use the agent's session cursors.** With a Claude Agent (Plus)
+  that announces cursors (0.44.0 or newer), a fork from a turn and "Rewind to Here"
+  cut the conversation at the point the agent itself marked, and a rewind restores files
+  through the agent before it opens the sub-thread. A rewound copy that fails to open is closed
+  in the agent instead of staying alive until it exits. With an older Plus, both work as before
+  (patches 0112, 0113).
+- **Composer suggestions no longer move the text.** With the suggestion strip on, spelling
+  corrections and completions show in a card above the composer (Ctrl-Alt-1 to 3 or a click
+  takes one) instead of a row inside it, so the composer keeps its height. With next-word
+  prediction on, the predicted word shows in grey after the cursor; Tab or Right takes
+  it, and any other key dismisses it. Both settings stay off by default (patches 0385, 0386).
+- **The /btw card is a conversation.** It shows every question asked on the side and its
+  answer, with "Ask a follow-up…" under them; each follow-up carries the questions and answers
+  above it (and the quoted selection), so the agent answers in context, and none of it is added
+  to the conversation. Copy copies the whole card (patches 0387, 0388).
+- **Up no longer overwrites the draft**, and Down no longer walks the sent messages: the
+  Message History card replaces that (patch 0384).
+- **The Windows updater and the Explorer menu say Zeo.** The three messages upstream's new
+  Windows updater shows ("Open with Zeo", "No staged Zeo update" and its error dialog) name
+  Zeo, in every language Zeo ships (patches 0025, 0256, 0365).
+
+### Fixed
+
+- **Edits you make in a Claude Code diff tab reach Claude Code.** With the Claude Code IDE
+  integration (`/ide` in Zeo's terminal) and `claude` 2.1.349 or newer, closing a diff after
+  changing its proposed side hands your edited text back, as VS Code's extension 2.1.351 does;
+  a diff the CLI closes before its tab opened is no longer opened afterwards, where it waited
+  for an answer nobody would give; and closing all diff tabs leaves the ones still waiting
+  for a choice alone (patch 0002).
+
 ## [0.61.0] — 2026-12-16
 
 Needs kyomei 0.9.0 or newer for everything below; with an older kyomei, Zeo behaves as 0.60.0.
