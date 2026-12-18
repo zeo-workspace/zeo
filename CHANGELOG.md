@@ -68,14 +68,15 @@ reasoning.
   folder, Claude Code's history keys, Zeo's own records (threads, the workspace database, the
   colour), its jail settings, state folder and kekkai policy, and its kyomei account. A move
   that cannot finish says what it left behind (patches 0391-0393, 0396). Moving kyomei's own
-  records needs a kyomei with `move-dir`; an older one is named in that summary and the rest
+  records needs kyomei 0.10.0 (`move-dir`); an older one is named in that summary and the rest
   moves anyway (patch 0394).
 - **Switch Account on a project that uses `~/.claude`.** The usage-limit card's "Switch
   Account" now also works for a project that runs on the host's Claude login: after asking, Zeo
   stops its own agents on `~/.claude`, waits up to five seconds for them to exit, switches
   kyomei's active account and reconnects them. While kyomei holds the host's own login, the
-  menu offers "Give ~/.claude Its Own Login Back", which needs a kyomei with
-  `restore --host` (patches 0394, 0395, 0397).
+  menu offers "Give ~/.claude Its Own Login Back", which needs kyomei 0.10.0
+  (`restore --host`) (patches 0394, 0395, 0397). The kyomei floor, in the ebuilds and in the
+  version table Zeo compiles in, rises from 0.9.0 to 0.10.0 for these two commands.
 
 ### Changed
 
