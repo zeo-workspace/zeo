@@ -17,6 +17,83 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.63.0] — 2026-12-18
+
+### Security
+
+- **A jailed agent can no longer get its hooks run by the native agent on the host.** The
+  native agent ("Zed Agent (Plus)") runs Claude Code hooks outside the jail. It used to read
+  them from two places a jailed agent can write: the project's own Claude folder, whose
+  `settings.json` link the jail could replace with a file of its own, and the project's
+  `.claude/settings.json` and `settings.local.json`. It now reads user hooks only through the
+  link to `~/.claude/settings.json`, and holds back a jailed project's own `.claude` hooks
+  (patches 0402, 0403). Every start also puts that link back when a jail replaced it, moving
+  the jail's file aside to `settings.json.jail-<stamp>` and saying so once in a toast (patches
+  0413, 0417).
+- **Opening a notebook no longer runs code from the project before you trust it.** A notebook's
+  kernel, a REPL session's kernel ("Run", "Run Cell") and the probe that lists the project's
+  Python interpreters wait until the worktree is trusted, and a `python -m` kernel never picks
+  up a module planted in the project folder -- locally, over SSH and in WSL (patches 0401, 0411,
+  0412). In a jailed project, once trusted, the kernels and the probe run inside the project's
+  jail, never on the host, and are handed no kyomei account (patches 0415, 0416).
+- **A jailed agent's repository can no longer run its programs through Zeo's git.** Status and
+  diff in a screened repository leave its submodules' working trees alone, so a driver a
+  submodule names never runs (patch 0404). A project `.git` the jailed agent created, in a
+  project jailed before it had one, is now treated as writable by the agent, not trusted
+  (patch 0405).
+- **ai-memory's port is no longer forwarded into a jail.** Its server answers without
+  authentication, so any jailed agent could read and write every project's memory. The jail
+  no longer reaches it; Zeo's log says so once per jailed start
+  (`event=ai_memory_forward_off`) (patches 0414, 0417).
+
+### Added
+
+- **Trust This .git.** When the jail screens a project's `.git` because it was created after
+  the jail started, the git panel shows "Untrusted Repository" and Settings › Agent Sandbox
+  (kekkai) › This Project shows a "Project Repository" block; both open one confirmation, with
+  Cancel first so a stray Enter trusts nothing. The trust is pinned to what decides which
+  programs git runs (config, hooks, includes): a commit keeps it, a changed hook drops it and
+  the warning comes back. Zeo's own Initialize Repository trusts the `.git` it creates
+  (patches 0407, 0408).
+- **An old companion says it is old.** Zeo knows the oldest kyomei, kekkai, Claude Agent (Plus)
+  and Claude Agent TUI it needs. When Plus or the TUI is older and fails to start, the agent
+  panel shows the upgrade panel ("Upgrade claude-agent-acp-plus to work with Zeo", with both
+  versions); an old kekkai is named on the Agent Sandbox page and in the lock's tooltip
+  ("kekkai 3.6.0 found, 3.7.1 needed"); a failing command of an old kyomei says the same
+  instead of an exit code. A companion that works is never refused for its age. Matters most
+  outside Portage -- the portable tarball, the Flatpak, Windows -- where nothing updates the
+  companions with Zeo (patches 0398-0400, 0406).
+- **A moved project keeps its history.** A project folder renamed or moved while Zeo watches
+  it asks, through the existing prompt, to bring its threads and settings along: its Claude
+  folder, Claude Code's history keys, Zeo's own records (threads, the workspace database, the
+  colour), its jail settings, state folder and kekkai policy, and its kyomei account. A move
+  that cannot finish says what it left behind (patches 0391-0393, 0396). Moving kyomei's own
+  records needs a kyomei with `move-dir`; an older one is named in that summary and the rest
+  moves anyway (patch 0394).
+- **Switch Account on a project that uses `~/.claude`.** The usage-limit card's "Switch
+  Account" now also works for a project that runs on the host's Claude login: after asking, Zeo
+  stops its own agents on `~/.claude`, waits up to five seconds for them to exit, switches
+  kyomei's active account and reconnects them. While kyomei holds the host's own login, the
+  menu offers "Give ~/.claude Its Own Login Back", which needs a kyomei with
+  `restore --host` (patches 0394, 0395, 0397).
+
+### Changed
+
+- **`app-editors/zeo` requires USE `claude-agent-acp-plus`.** Zeo is built around the Claude
+  Agent (Plus) adapter, and a build without it was never shipped; the ebuild now says so in
+  `REQUIRED_USE`.
+
+### Fixed
+
+- **A long settings breadcrumb no longer runs under the header's button.** Its segments
+  shorten with an ellipsis, earlier ones first, the page's name stays visible, and the Zeo
+  badge stays beside it (patches 0409, 0410).
+- **Builds with fewer USE flags compile again.** Building without the devtools bridge, or
+  without epic, voice, the browser extension and the devtools panel, or (for the series
+  itself) without Claude Agent (Plus), stopped on code one patch borrowed from another patch's
+  flag. Each patch now carries what it uses; the default build is byte-for-byte the same
+  (patches 0024, 0040, 0049, 0052, 0058, 0063, 0067, 0103, 0337, 0389).
+
 ## [0.62.0] — 2026-12-17
 
 ### Security
