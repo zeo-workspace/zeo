@@ -17,6 +17,143 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.64.0] — 2026-12-19
+
+### Security
+
+- **The usual Python kernels never load a module planted in the project.** A kernelspec made by
+  `python -m ipykernel install` passes an option before `-m`, and such a kernel still looked for
+  its modules in the project folder first. It now starts with the safe module path too, on this
+  machine, over SSH and in WSL (patches 0401, 0411).
+
+### Added
+
+- **Editing a sent message takes the conversation back to it.** With a Claude Agent (Plus) that
+  offers `session/rewind`, a sent message opens for editing. Sending it asks one question:
+  "Conversation and Files" (focused, so Enter takes it) also undoes the edits the agent made
+  since; "Conversation Only" leaves the files. The message and everything after it are then
+  replaced by the edited one. Cancel keeps your edit in its box, and if the files cannot be
+  restored nothing is cut (patches 0450, 0451, 0453).
+- **Where the agent cannot go back, the edited message starts a sub-thread.** An agent that does
+  not rewind in place, or cannot rewind to that one message but can fork right before it, opens
+  the turns before the message as a sub-thread that begins with the edited text; the thread you
+  were in stays as it was. The first message of a thread cannot be edited, and neither can one
+  the agent names no point to start from, such as a message from before a compaction in a
+  reopened Claude Agent (Plus) thread (patches 0452, 0453, 0456).
+- **Grey text completes the word you are typing.** It comes from your own sent messages (the
+  word you sent most), from two letters on, or else from the dictionaries of the spell check
+  languages, from four. Tab or Right takes it, any other key dismisses it, and a word just
+  completed is not completed again until its letters change. A word being completed shows no red
+  underline. Two switches in Settings › AI › Agent Configuration: "Word Completion"
+  (`agent.spell_check_word_completion`, on by default) and "Next-Word Prediction"
+  (`agent.spell_check_prediction`, off by default). With word completion on, Zeo counts the
+  words of your sent messages, on this machine only (patches 0422-0424, 0428-0430).
+- **The spell checker works in five more fields**: the free-text answer of a question card
+  ("Other"), the follow-up field of the `/btw` card, the thread description, and the thread
+  title, edited in its header or with the sidebar's Rename. Each has the underline, the
+  corrections on a right click and the grey text. In these fields only Right takes the grey
+  text, so Tab still moves to the next one. What you send or save there teaches the word
+  history, under the same switches. A terminal's title is left alone (patches 0425, 0431).
+- **A right click on the `/btw` card takes the side conversation further.** "Return Conversation
+  to Composer" and "Return Last Answer to Composer" put it in the composer as a quote, after any
+  draft, without sending. "Open in a New Sub-thread" and "Fork Session to a Sub-thread" start a
+  sub-thread with it in the composer (patches 0426, 0427).
+- **The git panel sorts by the size of each file's change.** "Sort By" in the panel's view menu
+  gains Lines Changed (added plus removed), Lines Added and Lines Removed, largest first. Files
+  with the same count stay in path order, and a file git gives no counts for goes last. The
+  setting is `git_panel.sort_by`; `path` stays the default. Flat list only: the tree view has no
+  sort, and the project diff keeps path order (Zed discussion #68292; patches 0440, 0443).
+- **A browser of your choice for links.** `open_links_with` names a program and its arguments,
+  for example `["firefox", "--private-window"]`. Web links then open with it, with no shell in
+  between; other links, and an unset key, keep the system's default. If the program does not
+  start, the system's browser opens the link. Read from your own settings only: a project cannot
+  set it (Zed discussion #24435; patch 0441).
+- **Themes can colour tab borders**, with two new tokens, `tab.active_border` and
+  `tab.inactive_border`, in a theme file or in `theme_overrides`. Unset, as in every theme Zeo
+  ships, a tab's border is the theme's `border`, as before (Zed discussion #46803; patch 0442).
+- **Settings that lived only in settings.json have a row in the Settings window**, each on the
+  page of its subject:
+  - General: `open_links_with`. Window & Layout: `drop_folder_behavior`.
+  - AI: the default agent, where a question card appears, Zeo's terminals and extras, the
+    dictionaries folder, the Tasks card's three settings (patch 0445), the browser devtools'
+    four (patch 0446) and voice input's seven (patch 0447).
+  - Agent Sandbox (kekkai): the kekkai program, the jails' separate ssh-agent, with the
+    `ssh-add` command that loads a key into it, and the Claude folder older jails used. The
+    address of ai-memory is on the Agent Memory page too. An invalid path or address is refused
+    under its field instead of being saved (patch 0449).
+  - The kyomei program, on AI › Agent Configuration while kyomei is not found, so that it can be
+    pointed at, and on the AI Accounts page from then on (patch 0454).
+- **A "Zeo edit" badge** (dashed outline) marks settings and pages that are Zed's but do
+  something more in Zeo, and its tooltip says what. The "Zeo" badge now also marks the navigation
+  entries and page titles that are wholly Zeo's. "Only Zeo" lists both kinds (patch 0444).
+
+### Changed
+
+- **Rebased onto Zed 82c2690b**; GPUI stays at ae352876. Zed now reads a Jupyter kernel's
+  environment from the project's local Python environment (#67002). In Zeo that probe gets the
+  project's own environment variables, never picks up a module planted in the project folder, and
+  in a jailed project runs inside the jail, never on the host (patches 0330, 0401, 0415).
+- **"Rewind to Here" puts "Conversation and Files" first and focused**, as the question for an
+  edited message does: Enter now takes the files back too. Where the agent has no copy of the
+  files at that turn, the answer is left out and the dialog says so. Its explanation is now
+  translated (patch 0455).
+- **Sub-threads are one level deep.** A fork or a sub-thread opened inside a sub-thread stands
+  beside it, under the same parent. Deeper ones made by earlier versions move once, at the first
+  start, under their family's first thread; nothing is deleted, and `agent: restore sub thread
+  parents` in the command palette puts them back (patches 0432, 0433, 0436).
+- **Sub-threads follow a pinned thread** into the Pinned section, nested under it. A sub-thread
+  pinned on its own stays in sight even where sub-threads are hidden (patch 0434).
+- **In the sidebar's Drill In mode a click opens the parent thread; a double click, or Right,
+  lists its sub-threads.** Escape or Left goes back. That list is now the standard one: the same
+  rows, hover actions and menu, and the search field stays and searches the sub-threads (patches
+  0419, 0420, 0435).
+- **Up in the composer moves the caret first.** The Message History card opens on Up only with
+  the caret at the very start of the draft. Ctrl-Up (`agent::OpenMessageHistory`) opens it from
+  anywhere; in the composer it takes the place of the editor's scroll by one line, or on macOS
+  of its jump to the start of the paragraph (patches 0418, 0420).
+- **On an empty thread the `/btw` card floats over the draft** and no longer pushes the text and
+  the toolbar down. From the first message on it sits above the composer, as before (patch 0448).
+- **Spelling corrections are the last section of the composer's right-click menu**, so Cut, Copy
+  and Paste stay where they are on any other word (patch 0421).
+- **In a jailed project, choosing a Python without ipykernel no longer installs it from outside
+  the jail.** Zeo shows the command to run inside it (patch 0415).
+- **The packages require Claude Agent (Plus) 0.45.0**, the first version with `session/rewind`.
+  With an older one Zeo works, but editing a message cannot take its own thread back.
+
+### Removed
+
+- **The suggestion card and the suggestion strip above the composer**, with their Ctrl-Alt-1 to 3
+  keys. Corrections are in the right-click menu and predictions in the grey text.
+  `agent.spell_check_suggestion_strip` is still accepted in settings.json and does nothing
+  (patches 0421, 0424).
+
+### Fixed
+
+- **A text field in the Settings window, cleared right after Enter saved it, stays clear.** The
+  saved text used to come back, and only a second clear worked. Zed's own defect, in every text
+  row (patch 0457).
+- **Misspelled words are no longer underlined in a message already sent.** It happened where
+  messages can be edited in place, as with Zeo's own agent. The underline shows only while the
+  message is being edited (patch 0458).
+- **Python notebooks start in a jailed project.** Every ipykernel inside kekkai aborted as it
+  started, and the notebook said "Connect timed out after 30s". In a jail, what a forked Python
+  child prints (`os.fork`, `multiprocessing` with fork) does not reach the cell; the output of
+  `!command` and `subprocess` does. A failed start leaves no folder behind, and an interpreter
+  whose check failed in the jail reads "ipykernel not checked" instead of "not installed"
+  (patch 0415).
+- **A kernel that dies as it starts says why at once**, with the last line of its error output,
+  instead of a timeout 30 seconds later, with or without a jail (patch 0415).
+- **Closing a notebook's tab ends its kernel** and the programs its cells started. They used to run
+  until Zeo quit. Zed's own defect, with or without a jail. In the inline REPL a session still
+  outlives its editor, until you shut it down (patch 0459).
+- **Fork and Rewind show only where Zeo knows the point to cut at.** In a reopened Claude Agent
+  (Plus) thread, the turns before a compaction had both buttons, and the conversation could be
+  cut at the wrong turn. Those turns no longer have them, and the two actions refuse there too.
+  The last turn before the compaction and the turns after it keep theirs (patch 0461).
+- **Escape cancels a question in every language.** With the interface in any language but
+  English, Escape did nothing in many confirmation prompts. Their question and explanation are
+  now translated too; only the buttons were (patch 0460).
+
 ## [0.63.0] — 2026-12-18
 
 ### Security
