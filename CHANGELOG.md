@@ -17,6 +17,99 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.64.1] — 2026-12-21
+
+Anyone who runs agents in a jail should move to this release. It requires kekkai 3.10.0 and
+kyomei 0.10.1 where they are used, and is built on Zed `424843ec`.
+
+**After updating:**
+
+- Look once at your projects' Claude folders. The first start records the entries that are there
+  as the folder's own (skills, agents, `CLAUDE.md`).
+- A `.git` you trusted may ask once more, if it has linked hooks or a worktree configuration.
+- A project with a read-only folder two or more levels inside the project, or inside a writable
+  folder, does not start until that folder is changed. The message names both.
+
+### Added
+
+- **Choose the browser that opens web links from a list.** Settings > General shows the system's
+  default, the browsers installed, and Custom for a command of your own. A switch below it opens
+  links in a private window. On Linux and Windows (patch 0485).
+
+### Security
+
+- **In a repository a jailed agent can write, Zeo's git runs no program the repository names.**
+  That covers hooks, editors, password prompts and signing programs, and it also goes for a
+  `.git` you have not trusted in a jailed project. Only Fetch, Pull and Push reach a remote, and
+  they stay out of submodules. A `.git` you trusted keeps its hooks, Git LFS and credential
+  helper (patch 0465).
+- **Trust This .git covers more, and says when it cannot check everything.** Linked hooks,
+  included configuration and worktrees are part of what you trust. The trust takes effect once no
+  jail can write the folder (patch 0467).
+- **Initialize Repository asks first when a jailed project has a `.git` you have not trusted.**
+  It starts no hook, in any project (patch 0467).
+- **What a jail adds to the Claude folder is moved aside at the next start.** This is about
+  entries beside the ones you share, such as a new skill or agent. A notification offers Put Back
+  (patch 0464).
+- **Zeo reads and writes a project's Claude folder only through regular files,** never through
+  links (patches 0463, 0223, 0239, 0298, 0391, 0413).
+- **Project configuration reached through a link is judged by the file it leads to** (patch 0277).
+- **A read-only folder the jail would not keep read-only is refused,** on the settings page and
+  at the start (patch 0466).
+- **`.env` files are hidden in a jail's extra folders too.** The project's own come first, and
+  the lock says when some may still be visible (patch 0473).
+- **A jailed agent's login runs in the jail it was started in,** or asks for a restart
+  (patch 0471).
+- **Moving a key to the vault reads only regular files of up to 1 MiB and never replaces another
+  key.** The `.mcp.json` as it was, with the key in it, is kept in Zeo's own folder, and the
+  message names it (patch 0480).
+- **The dev server of a project a jailed agent can write starts after a question that shows its
+  command.** An untrusted project starts none (patch 0476).
+- **The card of a blocked host says which names Allow opens** (patch 0472).
+- **The Claude Code integration serves only clients that showed its token in time** (patch 0477).
+- **`serde_json` 1.0.157 and `wasmtime` 48.0.12** carry the fixes of their published advisories
+  (patch 0481).
+
+### Changed
+
+- **kekkai 3.10.0 and kyomei 0.10.1 or newer are required,** where each is used (patch 0398).
+- **Stop Agent asks the same question everywhere, in your language, with Cancel first.** Enter
+  now cancels (patch 0474).
+- **From Zed:** `search.focus_results_on_confirm` decides whether Enter in a project search moves
+  the focus to the results. Its row in Settings > Search is translated (patch 0486).
+- **The automatic account swap says when it is not applied,** and that it needs a project with an
+  account of its own (patch 0478).
+
+### Fixed
+
+- **An agent does not start on the wrong account.** The start stops, and says why, when kyomei
+  did not say which account the project uses, or when the login of the account the project left
+  is still in its folder. If an agent is holding that folder, the message says to end it first
+  (patches 0478, 0479).
+- **Removing an account says when its login stayed in a folder.** The settings are cleaned even if
+  their window was closed meanwhile, and the text says that a setup token stays valid until it is
+  revoked (patch 0478).
+- **Claude in a remote project uses the remote machine's own Claude folder.** Zeo sent it the path
+  of a folder on this machine, and did the same with the folders of Zeo's skills (patches 0237,
+  0147).
+- **Zeo starts in the first language the system lists.** With English listed before another
+  language, it started in the other one. What a translation leaves out now shows in English, not
+  in a neighbouring language (patch 0177).
+- **On Windows, a `zeo://` link works with Zeo already open.** It was taken for a file path. The
+  Open URL prompt, on every system, opens `zeo://` links too (patch 0022).
+- **In an AppImage, the `zeo` command that "Install CLI" adds keeps working after Zeo closes.** It
+  links to the AppImage itself, and choosing the item again replaces a link that broke. With no
+  Zeo running, the command opens files, folders and links, but not options such as `--wait`
+  (patch 0098).
+- **Stop Agent does not wait for the jails' ssh-agent** (patch 0471).
+- **The lock's longer lines stay inside their tooltip** (patch 0473).
+- **The Claude Code integration keeps accepting connections after one fails** (patch 0477).
+- **The Secrets page finds references in the settings of extension servers** (patch 0475).
+- **The jail's disk limit counts folders that cannot be measured,** however deep (patch 0221).
+- **Checking a kernel's ipykernel, or a repository's hooks folder, ends after five seconds**
+  (patches 0415, 0467).
+- **The Git panel updates when a jailed kernel starts** (patch 0467).
+
 ## [0.64.0] — 2026-12-19
 
 ### Security
