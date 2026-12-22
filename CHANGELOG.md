@@ -17,6 +17,35 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.65.0] — 2026-12-22
+
+Built on Zed `424843ec`, as 0.64.1.
+
+### Added
+
+- **A Containers panel.** The open project's Docker Compose containers as cards: state, logs,
+  start, stop, restart, and ports that open in your browser. It uses the Docker or Podman already
+  installed. Nothing is deleted from it, and agents cannot reach it (patch 0489).
+- **Hooks that only the native agent runs.** Write them in `hooks.json`, beside Zeo's
+  `settings.json`, in Claude Code's format; `agent: open hooks file` opens or creates it. A file
+  with a mistake is reported at start and at every save (patches 0482, 0483).
+- **The native agent can leave Claude Code's hooks out.** Turn off the new switch in
+  Settings > AI > Agent Configuration, or set `agent.claude_code_hooks` to `false`
+  (patches 0482, 0484).
+
+### Changed
+
+- **`disableAllHooks` stops only the hooks of the side it is written in** in the native agent:
+  Claude Code's files or `hooks.json` (patch 0482).
+
+### Fixed
+
+- **Claude Agent and Codex open a thread when an MCP server is named by a bare program,** such as
+  `npx` or `uvx`. One such server refused the whole session. A server whose program is not found
+  is left out, and the session starts (patch 0487).
+- **An external agent gets the key, not the text `secret://`, in an MCP server it starts.** The
+  server goes through azukari, as Zeo's own copy does (patch 0488).
+
 ## [0.64.1] — 2026-12-21
 
 Anyone who runs agents in a jail should move to this release. It requires kekkai 3.10.0 and
