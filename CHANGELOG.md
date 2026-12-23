@@ -17,6 +17,124 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.67.0] — 2026-12-23
+
+Built on Zed `f8d55a03`, as 0.66.0.
+
+**After updating:**
+
+- A link that a program prints in the terminal opens with Ctrl+click only, like every other link
+  there.
+- In a thread, Shift+Alt+A in the message box approves what the agent asks for. It toggled a comment.
+- A port of the jail for a host of your network needs `kekkai` 3.10.0-r1.
+
+### Added
+
+- **The project's containers beside the conversation.** The header of the agent panel says how many
+  run, `3/4`, and opens a column with their state, ports, logs, restart and stop. A card under the
+  tasks card shows the same in short, open, as a pill or as a bar, and has its settings in Settings >
+  AI. Both are there only in a project with containers. The Containers panel stays as it was. Nothing
+  can be deleted from them, and no agent reaches Docker (patches 0570–0574).
+- **The Git panel has a section for each repository of the project,** with its branch, its changes,
+  its push and pull and a commit message of its own. A project with one repository looks as before.
+  Which sections are open is remembered, and the arrow keys go through them (patches 0592–0595,
+  from Zed's #66590).
+- **A project can list its first 5, 10 or 20 threads only,** and the rest with "Show More". Off by
+  default, in Settings > AI. Threads that run, wait for you or were not looked at yet are listed past
+  the limit, and the search finds all of them (patches 0607–0609).
+- **A notebook runs the cells above one, or a cell and those below it,** with two buttons and a menu
+  on each cell (patch 0639).
+- **A figure of a notebook can be copied as an image or saved to a file,** and the text of an output
+  can be selected with the mouse and copied (patches 0640, 0641, 0643).
+- **A private host of the jail can be a local port too,** for a database client and other programs
+  that do not use the jail's proxy. A switch for each host on the Agent Sandbox page, off at first
+  (patch 0646).
+- **A heading of a Markdown file folds its section** (patch 0620, from Zed's #59746).
+- **A quote or a backtick typed on a dead key surrounds the selection,** as it does on a keyboard
+  without dead keys (patch 0613).
+- **A new worktree can start from commits of `main` that you did not push** (patch 0589).
+
+### Security
+
+- **An exposed project shows what the agent left behind, and holds it until you review it.** After an
+  agent ran outside the jail the alert lists the files that changed and run something: package
+  scripts, `.envrc`, git hooks, tasks, build files. "Review Changes" shows them as diffs. Until you
+  mark the project as reviewed Zeo asks before it runs a task, a notebook, `docker compose up` or a dev
+  container there, and starts none of the project's MCP servers, language servers, formatters, Python
+  kernels, git hooks, `.envrc` or `.claude` hooks. What was already running goes on. If an agent changes
+  one of those files after your review, the project waits again. It says what to look at first, not that
+  the rest is clean (patches 0632–0638, 0648, 0649, 0662).
+- **A link printed by a program no longer opens on a plain click,** and a `file:` address opens in the
+  editor or not at all. It went to the system, which opens a file with any program (patch 0614).
+- **Text pasted into a terminal loses its hidden control characters.** A `^C` in text copied from a
+  page could stop a program and have the next line run (patch 0625).
+- **A jailed agent can no longer have a file from outside the project copied into `.git`** with a link
+  in place of the index, for the moment it takes git to finish (patch 0590).
+- **The approve keys no longer answer for a sub-agent behind your back.** From the main thread they
+  approved its request with its card out of view, and with the warning about look-alike letters in a
+  host's name still unanswered. The first press now shows the card and the next one approves, and no key
+  goes past that warning (patch 0597).
+- **A click on an image that failed to load opens only a web address,** and never hands a path of the
+  document to the system (patch 0617).
+- **The metadata addresses of Oracle Cloud and Akamai are refused as private hosts too** (patch 0647).
+
+### Changed
+
+- **Allow and Deny are in reach from anywhere in a tall card.** The row above the message box repeats
+  them while the card's own buttons are below the view (patch 0598).
+- **A changed block of up to 50 lines shows which words changed.** The limit was five (patch 0588).
+- **Ctrl+P in a side panel opens the file finder,** with the VS Code keymap (patch 0616). While a commit
+  message is written it does so with every keymap on Linux and Windows (patch 0583).
+- **A link to a heading puts it near the top of the Markdown preview** (patch 0619).
+- **An image whose file is not found says so,** and names the path (patch 0617).
+- **The header of the queued messages says when they are paused** (patch 0605).
+
+### Fixed
+
+- **Your own names are never translated.** In every language but English a folder `trash`, a branch
+  `client`, a commit "Delete old files" or the title of a thread could be shown translated, since the
+  interface is (patches 0652–0658).
+- **A shortcut right after an accent typed with a dead key works again.** `é` and then Ctrl+S did not
+  save: the first shortcut after the accent was lost, since 0.48.0 (patch 0660).
+- **A file with an accent in its name shows how many lines changed** (patch 0580).
+- **An open diff of a file follows the file while an agent edits it** (patch 0581).
+- **Staging one block keeps the line endings of the whole file.** Every line of a file with Windows line
+  endings went into the commit (patches 0585, 0586).
+- **"Stage and Next" no longer jumps back to the top while the diff is loading** (patch 0584).
+- **A long model name no longer cuts off the commit button** (patch 0582).
+- **The base side of a conflict no longer has the colour of the incoming side** (patch 0587).
+- **A message that starts with a path is sent,** not refused as an unknown command (patch 0599).
+- **The message box has the keyboard again after Reload Agent** (patch 0604).
+- **A thread archived from History while it is open is listed again once you use it** (patch 0610).
+- **Archiving a thread of a remote project goes on to its neighbour on the same host** (patch 0602).
+- **The cursor no longer flashes in the search field when a thread is clicked** (patch 0601), and the row
+  above the queued messages wraps in a narrow panel (patch 0600).
+- **A password prompt for ssh or git still opens after Zeo is updated while it runs** (patch 0603).
+- **"workspace: reload" after an update starts the new version.** On Linux Zeo closed and did not come
+  back (patch 0606).
+- **A closing quote typed on a dead key, or after an accent, is not doubled:** `"não` gave two (patch
+  0612).
+- **Ctrl+Shift+Enter inserts a line above where there is no kernel to run the code** (patch 0615).
+- **Enter in a comment that is indented with tabs no longer moves it one tab to the right** (patch 0626).
+- **The run button beside a code block of a Markdown file no longer runs the file itself** (patch 0627).
+- **The tab of a file that was deleted while Zeo was closed does not come back empty** (patch 0628).
+- **The text of a full terminal does not jump when it is scrolled** (patch 0629).
+- **Text selected in a chat starts and ends where the pointer is** (patch 0630).
+- **A click on a tab of a pane without the focus is never lost** (patch 0621).
+- **An HTML tag that starts a paragraph is hidden in the Markdown preview,** as one after text is (patch
+  0618).
+- **The buttons under the list of recent projects stay inside its window** (patch 0622), and a window
+  tiled to a quarter of the screen has no round corner (patch 0623).
+- **A new SSH server accepts a command with a port forward** (`-L`) (patch 0624).
+- **A notification on the Linux desktop has Zeo's icon and its own group** (patch 0631).
+- **A long line of a notebook's output goes on in the next row** instead of being cut (patch 0642).
+- **The kernel picker checks the kernel in use,** and says which one a notebook is missing (patch 0644). A
+  notebook finds its environment after its Python was updated (patch 0645).
+- **A cell of a notebook that failed has an error mark,** not a check (patch 0651). Ctrl+P in a notebook
+  opens the file finder and Ctrl+N a new file (patch 0650).
+- **The buttons of a diff's toolbar no longer run over each other** in a language with longer words
+  (patch 0661).
+
 ## [0.66.0] — 2026-12-23
 
 Built on Zed `f8d55a03`, which changes nothing in the editor since 0.65.0's `424843ec`.
