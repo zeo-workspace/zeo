@@ -17,6 +17,126 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.66.0] — 2026-12-23
+
+Built on Zed `f8d55a03`, which changes nothing in the editor since 0.65.0's `424843ec`.
+
+**After updating:**
+
+- In a project whose jail is on, an agent Zeo cannot jail, such as Codex, now asks once before it
+  starts.
+- If you set limits for the automatic account swap in Settings, they now go to the active account
+  and replace a policy typed in a terminal for `~/.claude`. Without that setting nothing changes.
+
+### Added
+
+- **Tabs left unused can close by themselves.** Off by default: Settings > Window & Layout has the
+  switch, the time (5 minutes) and how many tabs always stay (5). Tabs with unsaved changes or
+  with something running in them stay, and so do pinned ones. "Never Close Automatically" in a
+  tab's menu keeps one open, and idle terminals have a switch of their own (patches 0490–0495).
+- **Files copied in the file manager can be pasted, on Linux.** The project panel copies them in,
+  the message box mentions them and attaches the images, and a terminal gets their paths. Files
+  that were cut are copied, not moved (patch 0522).
+- **Messages queued for the agent survive a restart.** They come back paused, in their order, and
+  go out with Send Now or after the next message you send (patch 0531).
+- **A ready-made hook wakes the agent when its GitHub Actions end.** The Hooks view offers it.
+  After a push, a pull request, a release or a workflow a Claude agent started, it waits without
+  using tokens and hands the agent the result, with the log of what failed. It needs `gh`, signed
+  in, and `jq`, and is not offered on Windows (patches 0562–0564).
+- **A project's jail can reach addresses of your network that you choose, and hide files from the
+  agent.** Two lists on the Agent Sandbox page, for each project and empty at first. An address
+  such as `192.168.0.20:8080` works for programs that use the jail's proxy (HTTP), not for a
+  database client. Files, such as `*.pem` or `config/production/**`, are looked up when the agent
+  starts (patches 0550, 0551).
+
+### Security
+
+- **An agent Zeo cannot jail asks before it starts in a project whose jail is on.** Codex is one:
+  it ran outside the jail, and a faint lock was the only sign. Your yes counts for that agent in
+  that project alone, and the project then shows EXPOSED PROJECT, with the agent and the time it
+  ran, until you mark it as reviewed (patches 0548, 0549).
+- **A jailed agent can no longer have Zeo act outside its jail.** The agents' protocol lets one
+  ask the editor to read a file, write one or run a command. Zeo did all three on the host,
+  without asking, so `.env` files and the whole machine were in reach of any program in the jail.
+  It now refuses them to an agent in a jail. None was seen to do it (patch 0552).
+- **A `.env` file is hidden from the jail in a folder like `apps/[tenant]` too,** whose name was
+  read as a pattern (patch 0553).
+- **A file name can no longer run a command in the terminal it is dropped on.** A path with
+  control characters in it is left out, and the log says so (patch 0526).
+
+### Changed
+
+- **Archiving a thread always asks first,** in the sidebar and in History, by button, menu or
+  shortcut. "Ask Before Archiving" in Settings > AI > General goes back to asking only while work
+  is running. An empty draft never asks (patches 0538, 0539).
+- **Right only moves the caret.** Tab and Ctrl+Right (Alt+Right on macOS) take the predicted word,
+  in every field that shows one, and Esc dismisses it and does nothing else (patches 0540, 0541).
+- **The active Claude account is easy to see.** The AI Accounts page shows it first and marked,
+  with who uses it, and only the others have "Make Active". The agent menu says "Follow the Active
+  Account" and marks it in its list (patches 0542, 0543).
+- **"Discard Tracked Changes" and "Restore All Changes" also discard what is not staged,** after
+  the same question, which names the files. New files and files with an unresolved conflict are
+  left alone (patch 0501).
+- **When memory runs out, what Zeo started goes before the editor does.** Terminals, agents and
+  language servers are the first to be ended, and systemd no longer stops all of Zeo because one
+  of them was. On Linux (patches 0514, 0566).
+- **Packaging:** `app-editors/zeo` always brings git, has the USE flags `spell` (on, installs
+  hunspell for the message box's spell check) and `jupyter` (off, installs a Python kernel), and
+  tells you when `direnv` or `uv` is missing. "Licenses" opens the list it was built with.
+
+### Fixed
+
+- **Discarding, unstaging or stashing `[id].txt` no longer reaches `i.txt`.** Git reads the
+  brackets as a pattern, and the edits of the other file were lost (patch 0496).
+- **Opening an old thread opens none of the files its calls named.** A long one took gigabytes,
+  and on a remote project it could end the connection (patch 0528).
+- **A new thread opens after the agent's process has ended,** without Reload Agent (patch 0529).
+- **An empty thread whose agent died starts again and keeps its text,** and New Thread no longer
+  stays on a thread that failed (patches 0530, 0532).
+- **The automatic swap's limits reach the active account.** Projects that follow it handed them to
+  a folder kyomei does not swap, so nothing used what Settings said (patches 0544, 0545).
+- **The search in Settings finds a setting by its name in your language,** besides the English
+  one, without regard to capitals or accents. Three labels of the thread's menus that were half in
+  English, or said something else, are right in every language (patches 0568, 0569).
+- **A notebook's new outputs are unsaved work,** and so are cells you moved and a kernel you
+  picked. Autosave writes them when the cell ends, and opening a notebook no longer changes it
+  (patches 0556, 0557, 0561).
+- **A notebook changed on disk is shown again,** or is a conflict when you have unsaved work. No
+  save writes over the other change without asking (patch 0558).
+- **Saving a notebook changes only what you changed.** Attachments, keys Zeo does not know, the
+  format's version and the layout of the file stay as they were (patch 0559).
+- **A notebook starts the kernel it was made for, or says that it is missing.** It started another
+  one without a word (patch 0560).
+- **A `git add` or `git commit` in a terminal no longer fails because Zeo is reading the
+  repository** (patch 0497).
+- **The Git panel shows the changes of a repository whose folder the outer one ignores,** without
+  opening that folder first, as in a workspace with a clone in each folder (patch 0503).
+- **A repository inside another one is left in peace.** Its open files keep their diff when the
+  outer one changes, and the project keeps its named worktrees (patches 0498, 0502).
+- **Many repositories no longer start dozens of git processes at once.** They are scanned four at
+  a time, and what you ask for does not wait for the scans of the others (patch 0499).
+- **The expanded commit editor stays open** when an error message or another window takes the
+  focus (patch 0500).
+- **Settings and open files keep reloading on Linux** after a program replaced the file by a
+  rename, as `sed -i` and most editors do. Later changes went unseen until a restart (patch 0506).
+- **A deleted `.zed/settings.json` stops applying at once** (patches 0507, 0508).
+- **A login shell or `direnv` that never ends no longer holds the project.** Each has 30 seconds;
+  then terminals, agents and language servers start without it, and the status bar says so (patch
+  0509).
+- **A new file saved outside the open folder does not become part of the project,** and its folder
+  is not given to agents (patch 0510).
+- **Closing a dock gives the keyboard to the project on screen,** in a window with several (patch
+  0511).
+- **What you type while a language server answers is kept.** A late code action or import deleted
+  it, and a late formatting answer could change the wrong line (patches 0512, 0513).
+- **A window does not stay blank after the graphics memory was full for a moment** (patch 0520).
+- **On Wayland, a key pressed before the keyboard layout arrives no longer closes Zeo** (patch
+  0521), and a new window has its name and icon from the first moment (patch 0524).
+- **After a graphics reset, images follow the limits of the new device** (patch 0523).
+- **A flick in a thread or another list loses no distance** (patch 0525).
+- **A big file pasted into the message box is not read whole** to find out if it is an image
+  (patch 0527).
+
 ## [0.65.0] — 2026-12-22
 
 Built on Zed `424843ec`, as 0.64.1.
