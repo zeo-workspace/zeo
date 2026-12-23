@@ -84,7 +84,7 @@ Zed's own agent.
 ### Safer by default
 
 - **Agent Sandbox** (optional). Run the agent inside
-  [ai-jail](https://github.com/zeo-workspace/ai-jail): the project is writable, `.git` is
+  [kekkai](https://github.com/zeo-workspace/kekkai): the project is writable, `.git` is
   read-only, your settings and credentials are out of reach, and only the hosts you allow
   can be reached. A lock icon shows the sandbox state for each thread.
 - **Nothing leaves without you.** The speech model is downloaded only after you agree, and
@@ -147,7 +147,7 @@ emerge --ask app-editors/zeo       # from source, tuned to your CPU
 emerge --ask app-editors/zeo-bin   # or the prebuilt release
 ```
 
-Features are USE flags. Most are on by default, `ai-jail` included: it turns nothing on by
+Features are USE flags. Most are on by default, `kekkai` included: it turns nothing on by
 itself, because each project's lock does.
 
 | USE | What it adds |
@@ -158,7 +158,7 @@ itself, because each project's lock does.
 | `voice` | local voice input, with the `whisper-models` package |
 | `epic` | a read-only stories panel for projects planned with Epico |
 | `devtools-bridge` · `devtools-panel` · `browser-extension` | zeo-devtools, its panel, and zeo-browser |
-| `ai-jail` | the Agent Sandbox |
+| `kekkai` | the Agent Sandbox |
 
 Only one of `zed`, `zed-bin`, `zeo` and `zeo-bin` can be installed at a time.
 
@@ -232,7 +232,7 @@ supported.
 | [zeo-systray](https://github.com/zeo-workspace/zeo-systray) | a tray indicator for agent sessions |
 | [zeo-browser](https://github.com/zeo-workspace/zeo-browser) | the browser sidebar on the same thread |
 | [zeo-devtools](https://github.com/zeo-workspace/zeo-devtools) | the element picker for Vite and Astro |
-| [ai-jail](https://github.com/zeo-workspace/ai-jail) | the sandbox the agent can run in |
+| [kekkai](https://github.com/zeo-workspace/kekkai) | the sandbox the agent can run in, ai-jail with a patch series |
 | [azukari](https://github.com/zeo-workspace/azukari) | a launcher that hands MCP servers their secrets from the keyring, never from a config file |
 
 ## Contributing and support
