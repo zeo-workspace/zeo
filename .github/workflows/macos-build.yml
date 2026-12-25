@@ -67,7 +67,10 @@ jobs:
         working-directory: ${{ runner.temp }}/zeo
         run: bash build.sh "${RUNNER_TEMP}/out"
 
+      # build.sh ends in an error when a test failed, after it built everything: keep what it built.
+      # The run stays red and nothing is attested.
       - name: Upload the artefacts
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: zeo-macos-aarch64
