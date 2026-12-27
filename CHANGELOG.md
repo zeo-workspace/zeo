@@ -17,6 +17,83 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.68.0] — 2026-12-27
+
+Built on Zed `f8d55a03`, as 0.67.0.
+
+**After updating:**
+
+- **Your secrets are azukari's now, in encrypted files that KeePassXC opens too.** Zeo no longer reads or
+  writes KWallet, GNOME Keyring or another keyring. A server whose settings still say `secret://` does not
+  start and says what to do: run `azukari import --apply FILE` on that file. The Secrets page names the files.
+  It needs azukari 0.4.0, which does not work with an older Zeo: update both together.
+- The first secret something needs asks for azukari's password, in azukari's own window. Zeo never sees it.
+- Releasing some of a jail's secrets and not others needs `kekkai` 3.10.2-r1.
+- With `USE="kekkai -containers"`, Zeo 0.66.0 and 0.67.0 had no denied files, no private hosts and no
+  review of exposed projects: the ebuild left those patches out and said nothing. They are back.
+- A link to a file opens it in Zeo and never in another program. A folder outside the project, and a page
+  on your disk that a language server names, no longer open in the file manager or the browser. "Open Docs"
+  of Rust takes the page on the web first.
+
+### Security
+
+- **What asks for a secret is shown before it gets one,** in a window of Zeo's: which secrets, for which
+  command and folder, for how long, and what is unusual about it. For an agent in a jail it says what runs
+  inside and to which hosts the jail sends the value. You can release some and refuse others. Silence is a no
+  (patches 0675–0677).
+- **Zeo asks before a secret is pasted into a message.** It can go to azukari, with only its reference in
+  the message, and from there to the project's agent in its jail. Zeo knows the usual beginnings of tokens, and
+  a line with a name like `API_KEY` and a value. It does not recognise every secret (patch 0675).
+- **Zeo reads no secret any more.** azukari gives each one to the program that needs it. An agent in a jail
+  gets a stand-in, as before (patches 0676, 0677).
+- **A link never hands a file to a program of the system.** Only addresses of the web, of mail and the
+  like go out; a file opens in Zeo, a folder of the project shows in the project panel, and for the rest a
+  notice says that no file was found. A link in the text of a commit could open a file with whatever program
+  the desktop has for it, and on Windows start it (patch 0666).
+- **Three more addresses can never be named as private hosts of the jail** (patch 0667).
+
+### Added
+
+- **The Secrets page has a form for a new secret:** name, variable, value, service, description, the hosts a
+  jail may send it to, the last day it works, for this project or for all, and how often azukari asks. A
+  secret can be changed there too. The value never comes back to the screen (patch 0677).
+- **A bar in the thread says when the agent needs a restart to get its secrets,** with the names that are
+  new, that changed or that left, and the button that restarts it (patch 0677).
+- **A double click opens a PDF, a document or another binary file in the system's app.** One click still shows the
+  notice with its button, and a program is never started this way. Off by default: Settings > Panels > Project Panel
+  (patch 0672).
+- **The prompt Claude suggests next, in grey in the empty message box.** Tab puts it there; nothing is sent until you
+  send it. Off by default, because Claude may need one more request per turn for it, which counts in your usage. It
+  shows nothing until a Claude Agent Plus that sends suggestions is out (patch 0673).
+- **Your agent threads from a terminal.** `zeo --threads` lists them, `zeo --thread <ID>` follows one, and
+  `--send "<message>"` sends to it and prints the reply. Zeo asks once whether the terminal may. A permission an agent
+  asks for is still answered only in Zeo (patch 0674).
+
+### Changed
+
+- **The containers card leaves while the column of containers is open,** and comes back as it was. Both
+  show the same (patch 0663).
+- **Some 540 texts more are said in the interface's language,** in all sixteen: menus, settings, tooltips,
+  the texts of the status bar, the dates of the blame. "Pinned", "Don't Save" and "Thinking" were English in
+  every language. The editor of key bindings names an action in your language and finds it by both names
+  (patches 0668, 0669, 0671).
+- **A key in plain text moves into azukari,** which asks about it first. After a no it stays where it is and
+  nothing asks again until it changes or Zeo starts anew (patch 0678).
+
+### Fixed
+
+- **An MCP server that did not get its secret says which one and why,** with a button to try again. All it
+  said was "cancelled" (patches 0676, 0677).
+- **Start All and Stop All work for containers that `podman-compose` made** (patch 0664).
+- **A container that falls and is started again and again reads "restarting",** with the mark of one that
+  needs a look. With Podman it read "running", in green (patch 0665).
+- **A notebook's kernel no longer fails to start now and then.** Two of its five ports could be the same
+  one, about once in 700 starts (patch 0670).
+
+### Removed
+
+- The system keyring as a place for Zeo's secrets, and `secret://` references (patches 0676, 0677).
+
 ## [0.67.0] — 2026-12-23
 
 Built on Zed `f8d55a03`, as 0.66.0.
