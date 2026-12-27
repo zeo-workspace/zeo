@@ -233,7 +233,7 @@ supported.
 | [zeo-browser](https://github.com/zeo-workspace/zeo-browser) | the browser sidebar on the same thread |
 | [zeo-devtools](https://github.com/zeo-workspace/zeo-devtools) | the element picker for Vite and Astro |
 | [kekkai](https://github.com/zeo-workspace/kekkai) | the sandbox the agent can run in, ai-jail with a patch series |
-| [azukari](https://github.com/zeo-workspace/azukari) | a launcher that hands MCP servers their secrets from the keyring, never from a config file |
+| [azukari](https://github.com/zeo-workspace/azukari) | keeps the secrets of MCP servers and jailed agents in encrypted KeePass files, and asks before it hands one out |
 
 ## Contributing and support
 
