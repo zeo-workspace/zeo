@@ -17,6 +17,40 @@ reasoning.
 
 ## [Unreleased]
 
+## [0.69.0] — 2026-12-30
+
+Built on Zed `f8d55a03`, as 0.68.0.
+
+**After updating:**
+
+- **A thread left in bypass mode, which never asks for permission, opens again asking.** It comes back in
+  bypass only when its agent runs in the jail. Outside it, choose the mode again in the thread. Nothing is
+  lost: the thread remembers its bypass until you choose another mode.
+
+### Security
+
+- **Bypass does not come back outside the jail,** for Claude, Codex and Gemini: not when a thread is
+  opened again, and not from a default in the settings when a thread is new. The project's Start in Bypass
+  is followed inside the jail, where it was sometimes lost (patches 0324, 0680).
+- **Three published advisories of the D-Bus library are closed:** a message on the desktop's bus could end
+  Zeo or fill its memory (RUSTSEC-2026-0724, RUSTSEC-2026-0740 and RUSTSEC-2026-0741, patch 0682).
+
+### Changed
+
+- **One question for all your projects.** When several open projects ask for secrets at the same time,
+  for instance after you change a server in your settings, one window lists the projects and the
+  secrets, each with a tick. Untick a project and it gets nothing. Before, each project had a window
+  of its own: nine projects with the same five servers were nine windows. Your answer is still kept
+  for each project apart. It needs azukari 0.5.0; with 0.4.0 it is as before. After Zeo starts, a
+  project still asks when you first go into it, because that is when its servers start; a secret set
+  to be asked for *once per project* does not ask again (patch 0679).
+
+### Fixed
+
+- **The first message of a thread waits until the agent has its mode and options.** A message sent at once
+  could run in another mode or with another model. If the agent does not answer, the message goes after ten
+  seconds. Stop it while it waits and it is never sent (patch 0681).
+
 ## [0.68.0] — 2026-12-27
 
 Built on Zed `f8d55a03`, as 0.67.0.
