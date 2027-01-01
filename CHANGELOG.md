@@ -17,7 +17,7 @@ reasoning.
 
 ## [Unreleased]
 
-## [0.69.0] — 2026-12-30
+## [0.69.0] — 2027-01-01
 
 Built on Zed `f8d55a03`, as 0.68.0.
 
