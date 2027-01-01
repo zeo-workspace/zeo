@@ -50,6 +50,12 @@ Built on Zed `f8d55a03`, as 0.68.0.
 - **The first message of a thread waits until the agent has its mode and options.** A message sent at once
   could run in another mode or with another model. If the agent does not answer, the message goes after ten
   seconds. Stop it while it waits and it is never sent (patch 0681).
+- **A new value for a secret reaches the MCP servers that are running.** When you change a key in azukari, each
+  server that uses it starts again with the new one, in every open project. Before, it went on with the old key
+  until the project was opened again, and nothing said so (patch 0684).
+- **A sub-thread uses Zeo's MCP servers and skills only, like any other thread.** The agent of a thread forked from
+  another one also started the servers of Claude Code's plugins by itself, and did not have Zeo's skills. A
+  sub-thread that is already open needs to be opened again (patch 0683).
 
 ## [0.68.0] — 2026-12-27
 
